@@ -138,7 +138,7 @@ def main() -> int:
     )
 
     cache = cache.drop(columns=["tourn_w", "tourn_l", "_coach"], errors="ignore")
-    cache.to_csv(OUT_PATH, index=False)
+    cache.to_csv(OUT_PATH, index=False, lineterminator="\n")  # LF on every OS, so reruns match the committed bytes
     print(f"Wrote {OUT_PATH}: {len(cache)} rows, +4 experience columns.")
     return 0
 
