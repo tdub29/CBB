@@ -41,10 +41,16 @@ def bracket_from_games(games: pd.DataFrame) -> pd.DataFrame:
             parent[a] = b
 
     seeds = {**dict(zip(games["loser"], games["loser_seed"])), **dict(zip(games["winner"], games["winner_seed"]))}
-    label: dict[str, str] = {}
-    for i, g in enumerate(games[games["round"] == 5].sort_values("winner").itertuples(index=False)):
-        label[find(g.winner)] = "AC"[i]
-        label[find(g.loser)] = "BD"[i]
+    # Name each region by its alphabetically first team, which no game result can change, so a
+    # season with different outcomes keeps the same labels and the same summation order downstream.
+    first: dict[str, str] = {}
+    for team in sorted(seeds):
+        first.setdefault(find(team), team)
+    pairs = sorted(
+        (sorted((find(g.winner), find(g.loser)), key=first.__getitem__) for g in games[games["round"] == 5].itertuples(index=False)),
+        key=lambda pair: first[pair[0]],
+    )
+    label = {pairs[0][0]: "A", pairs[0][1]: "B", pairs[1][0]: "C", pairs[1][1]: "D"}
 
     out = pd.DataFrame(
         [{"Team": t, "Seed": int(s), "Region": label[find(t)]} for t, s in seeds.items()]
