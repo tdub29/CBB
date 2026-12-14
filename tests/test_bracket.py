@@ -92,6 +92,16 @@ def test_bracket_from_games_rebuilds_regions_and_semifinal_pairs() -> None:
         bracket_from_games(broken)
 
 
+def test_bracket_from_games_labels_do_not_depend_on_who_won() -> None:
+    from src.models.tournament import bracket_from_games
+
+    truth = _sample_bracket()
+    chalk = bracket_from_games(_play_out(truth, upsets=set()))
+    # Both national semifinals flip; the regions, pairs and labels must not move.
+    flipped = bracket_from_games(_play_out(truth, upsets={"Midwest_1", "West_1"}))
+    pd.testing.assert_frame_equal(chalk, flipped)
+
+
 def test_committed_bracket_splits_exact_ties_and_scores_hits() -> None:
     from src.models.tournament import chalk_probability, committed_bracket, score_committed_bracket
 
