@@ -44,8 +44,10 @@ tmp_*
 # Downloaded inputs that are not copied here
 /data/external/kaggle/*
 !/data/external/kaggle/README.md
+!/data/external/kaggle/SHA256SUMS
 /data/external/trank_pregame/*
 !/data/external/trank_pregame/README.md
+!/data/external/trank_pregame/SHA256SUMS
 
 # Working outputs and superseded builds kept on disk
 /data/interim/

@@ -29,9 +29,11 @@ will be a `selection_sunday` run made before the 2027 tournament tips off.
 The published numbers were last reproduced with Python 3.12.10, numpy 2.5.3, pandas 3.0.6, scipy 1.18.1,
 scikit-learn 1.9.1 and matplotlib 3.11.2.
 
-- **`score`** checks the hashes of its three inputs against the frozen file and stops if one changed. It rewrites
+- **`score`** takes about 25 minutes on a laptop. It checks the hashes of its three inputs against the frozen file
+  and stops if one changed. It rewrites
   `reports/model_vs_seeds_powered.md`, two `data/processed/powered_*_2010_2026.csv` files and the calibration
-  figure. In the report, only the run time and code revision should change. On macOS and Linux the report comes back
+  figure. In the report, only the run time and code revision should change. Some round
+  probabilities can differ in the last digit, by at most 2e-16. On macOS and Linux the report comes back
   with LF line endings (the committed copy has CRLF), fonts in the figure can differ, and `p_ridge` and `p_madness`
   can move by about 3e-12 (`p_frozen` by 1e-16).
 - **`--check`** must print `CHECK PASS`. It means the bracket math reproduces the saved 2026 game and round

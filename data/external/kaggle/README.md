@@ -15,6 +15,7 @@ Join the competition, accept its rules, and download the data from its Data tab.
 `backtest` and `fit` need only the first two. `--kaggle-dir` points the script at another folder.
 
 The published results use the March 2026 release of these files. A later release may hold corrected results and
-give slightly different numbers.
+give slightly different numbers. [SHA256SUMS](SHA256SUMS) lists the hashes, and `sha256sum -c SHA256SUMS` in this
+folder checks yours.
 
 Kaggle's rules decide who may use the data, so the files are not copied here and git ignores them.
