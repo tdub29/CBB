@@ -1,4 +1,4 @@
-# March Madness pipeline (Python)
+# Runtime packages (Python 3.12)
 pandas>=1.5.0
 numpy>=1.21.0
 requests>=2.28.0
@@ -11,10 +11,8 @@ seaborn>=0.13.0
 tabulate>=0.9.0  # pandas DataFrame.to_markdown in topic summaries
 scipy>=1.10.0
 
-# Optional: for fetch_team_tables.py when site uses bot protection
-# pip install playwright && playwright install chromium
-playwright>=1.40.0
+# Optional: browser fallback for the fetch scripts in scripts/data/
+# playwright>=1.40.0  (then run: playwright install chromium)
 
-# Dev / testing
-pytest>=8.0.0
-pytest-cov>=5.0.0
+# Optional: only some scripts in scripts/data/ use these
+# openpyxl, pyarrow, beautifulsoup4
