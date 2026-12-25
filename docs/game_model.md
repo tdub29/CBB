@@ -22,7 +22,8 @@ on earlier seasons. For 2027 they are 60 days and 5.
 ## Fitting
 
 - Training games are late-season games from 2015 on, without 2020, where all 15 rankings cover both teams.
-- To forecast a season, every setting and weight comes from earlier seasons only.
+- To forecast a season, the weights, the half-life and both penalties come from earlier seasons only. The list of
+  15 rankings was set once, by coverage from 2015 to 2026.
 - The penalty on the logistic regression (`C`) is chosen the same way from 0.01, 0.1 and 1.
 - For March 14, 2025, Kaggle's file marks no game as neutral, although conference tournament games that day are
   normally at neutral sites. That covers 38 of the 30,778 training games for 2027.
@@ -31,17 +32,25 @@ on earlier seasons. For 2027 they are 60 days and 5.
 
 ## Results
 
-Against T-Rank's pregame probabilities, the model had a lower log loss in all ten seasons from 2016 to 2026
+Against T-Rank's pregame probabilities, the model had a lower log loss in all nine seasons from 2016 to 2025
 (2020 is left out): [reports/game_model_vs_trank.md](../reports/game_model_vs_trank.md). The design was chosen on
 those seasons, and each season's weights come from earlier ones.
 
 ## The 2027 test
 
 The weights for 2027 are fixed in [models/game_model_2027.json](../models/game_model_2027.json). They were fitted
-on 30,778 games from 2015 to 2026. After the season, the model will be scored once against KenPom's ranking on
-the late-season games. The result stands whichever way it goes: confirmed if the 95% interval favors the model,
-withdrawn if it favors KenPom, and otherwise not confirmed. The planned power is 48% for a gain equal to the past
-one.
+on 30,778 games from 2015 to 2026. After the season, the model will be scored once, by log loss on the late-season
+games, against a second model that uses only KenPom's ranking and home court. That second model was fitted here on the
+same games (weights 1.2249 and 0.4708).
+
+The 95% interval is the difference plus or minus 0.0055, set in advance from how much the gap varied between past
+seasons. The result stands whichever way it goes: confirmed if the interval favors the game model, withdrawn if it
+favors the KenPom model, and otherwise not confirmed. One season has 48% power for a gain equal to the past one,
+0.0054.
+
+A ranking that covers under 95% of the 2027 games is dropped, and the blend is refitted on the same training games. The
+test is not run if KenPom's ranking is the one dropped, if fewer than 10 rankings remain, or if Kaggle has no complete
+release by December 31, 2027.
 
 ## Run it
 

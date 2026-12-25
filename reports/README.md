@@ -4,7 +4,7 @@
 
 | Report | What it covers |
 |---|---|
-| [game_model_vs_trank.md](game_model_vs_trank.md) | Game model against Bart Torvik's T-Rank on 26,903 late-season games. The game model had the lower log loss in all ten seasons, 0.5643 against 0.5682 overall |
+| [game_model_vs_trank.md](game_model_vs_trank.md) | Game model against Bart Torvik's T-Rank on 24,197 late-season games, 2016 to 2025. The game model had the lower log loss in all nine seasons, 0.5617 against 0.5658 overall |
 | [model_vs_seeds_powered.md](model_vs_seeds_powered.md) | Bracket model on the 377 games of the 2021 to 2026 NCAA tournaments: test plan, scores, calibration and power |
 
 [model_selection_frozen.json](model_selection_frozen.json) is the frozen record of how the bracket model was chosen.

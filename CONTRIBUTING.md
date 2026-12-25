@@ -11,7 +11,7 @@ These rules keep the published results trustworthy. They apply to every change.
   `tests/test_frozen_inputs.py` fails if a frozen file changes.
 - **Treat `data/processed/cbb_training_clean.csv` as source data.** It cannot be rebuilt from Torvik's live site.
 - **The 2027 game model weights are fixed.** `models/game_model_2027.json` does not change before the 2027 test is
-  scored.
+  scored. If a ranking stops publishing, the refit goes to a new file.
 - **Label timing honestly.** Scores computed after the games are retrospective. `powered_round_probabilities_2010_2026.csv`
   is post-First-Four.
 - **Claim only what a test supports.** Say what a result was compared with and who built it.

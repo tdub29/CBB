@@ -14,10 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_front_page_quotes_the_saved_game_model_scores() -> None:
     page = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
-    saved = json.loads((ROOT / "reports/game_model/summary.json").read_text(encoding="utf-8"))["seasons_2016_to_2026"]
-    loss = saved["log_loss"]
-    assert loss["seasons_ahead"] == loss["seasons"] == 10
-    assert f"{saved['games']:,} games in ten seasons" in page
+    saved = json.loads((ROOT / "reports/game_model/summary.json").read_text(encoding="utf-8"))
+    nine, ten = saved["seasons_2016_to_2025"], saved["seasons_2016_to_2026"]
+    loss = nine["log_loss"]
+    assert loss["seasons_ahead"] == loss["seasons"] == 9
+    assert f"{nine['games']:,} games in nine seasons" in page
+    assert f"{ten['log_loss']['difference']:.4f} over ten seasons" in page
     assert f"{loss['model']:.4f} against {loss['trank']:.4f}" in page
     assert f"{loss['difference']:.4f} per game" in page
     assert f"{loss['ci_low']:.4f} to {loss['ci_high']:.4f}" in page

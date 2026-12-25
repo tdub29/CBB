@@ -7,22 +7,22 @@ tournament bracket.
 
 | Model | Forecasts | Built from | Tested on |
 |---|---|---|---|
-| **Game model** | Single games, mid-January to Selection Sunday | 15 published rankings, a scoring rating built here and home court | 26,903 games in ten seasons. Lower log loss than Bart Torvik's [T-Rank](https://barttorvik.com) in every season, 0.5643 against 0.5682 overall |
+| **Game model** | Single games, mid-January to Selection Sunday | 15 published rankings, a scoring rating built here and home court | 24,197 games in nine seasons, 2016 to 2025 without 2020. Lower log loss than Bart Torvik's [T-Rank](https://barttorvik.com) in every season, 0.5617 against 0.5658 overall |
 | **Bracket model** | NCAA tournament games and each team's odds by round | Torvik's Barthag rating and the `log5` formula, with no fitted parameters | 377 NCAA tournament games, 2021 to 2026 ([scores](reports/model_vs_seeds_powered.md)) |
 
 ## Game model against T-Rank
 
-![Log loss of the game model minus T-Rank for each season from 2016 to 2026, without 2020. All ten seasons are below zero, which favors the game model, and the average is -0.0039.](reports/figures/game_model_vs_trank.png)
+![Log loss of the game model minus T-Rank for each season from 2016 to 2026, without 2020. Every season is below zero, which favors the game model. The average for 2016 to 2025 is -0.0040.](reports/figures/game_model_vs_trank.png)
 
-In a walk-forward backtest, the game model had a lower log loss than T-Rank's pregame win probabilities in all ten
-seasons from 2016 to 2026 (2020 is left out). Lower is better. The average difference is -0.0039 per game, or 0.7%,
-with a 95% interval of -0.0062 to -0.0015.
+In a walk-forward backtest, the game model had a lower log loss than T-Rank's pregame win probabilities in all nine
+seasons from 2016 to 2025 (2020 is left out). Lower is better. The average difference is -0.0040 per game, or 0.7%,
+with a 95% interval of -0.0067 to -0.0014. Adding 2026, which was scored first, gives -0.0039 over ten seasons.
 
 **How it was tested.** Each season's weights come from earlier seasons only. Every ranking is dated no later than
-game day, and every result comes from an earlier day. The model's design was chosen on these same ten seasons. The
-2027 season is a separate test: the weights are already fixed in
-[models/game_model_2027.json](models/game_model_2027.json) and will be scored once, against KenPom's ranking
-([plan](docs/game_model.md#the-2027-test)).
+game day, and every result comes from an earlier day. The model's design was chosen on these same seasons. The 2027
+season is a separate test: the weights are already fixed in
+[models/game_model_2027.json](models/game_model_2027.json) and will be scored once, against a model that uses only
+KenPom's ranking and home court ([plan](docs/game_model.md#the-2027-test)).
 
 **How it works.** A regularized logistic regression combines three things into one win probability
 ([details](docs/game_model.md)):
@@ -65,7 +65,7 @@ source .venv/bin/activate    # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -r requirements-dev.txt
 python -m pytest
 
-# Bracket model: reproduce the 2021 to 2026 scores, then the 2026 bracket odds
+# Bracket model: reproduce the 2021 to 2026 scores (about 25 minutes), then the 2026 bracket odds
 python scripts/run_powered_comparison.py score
 python scripts/predict_selection_sunday.py --year 2026 --check --bracket data/raw/torvik_2026/selection_sunday_bracket_2026.csv --semis East-South,West-Midwest
 

@@ -24,9 +24,9 @@ FIGURE = REPO_ROOT / "reports/figures/game_model_vs_trank.png"
 
 def main() -> int:
     argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
-    overall = json.loads((SCORES / "summary.json").read_text(encoding="utf-8"))["seasons_2016_to_2026"]["log_loss"]
+    overall = json.loads((SCORES / "summary.json").read_text(encoding="utf-8"))["seasons_2016_to_2025"]["log_loss"]
     average = (overall["difference"], overall["ci_low"], overall["ci_high"])
-    save_season_comparison(pd.read_csv(SCORES / "season_comparison.csv"), average, FIGURE)
+    save_season_comparison(pd.read_csv(SCORES / "season_comparison.csv"), average, (2016, 2025), FIGURE)
     print(f"Chart written to {FIGURE}")
     return 0
 
