@@ -11,6 +11,8 @@ each one writes, how to confirm a match, and which inputs are frozen.
 | `scripts/predict_selection_sunday.py --year Y --bracket CSV --semis R1-R2,R3-R4` | `log5` odds by round for a 68-team bracket. Each First Four slot is weighted by its `log5` play-in probability | `selection_sunday` |
 | the same, with a 64-team CSV | Odds for a field with no play-in games left | `64_team_field` |
 | `scripts/predict_selection_sunday.py --year Y --from-games` | Odds for the field the scored test used, rebuilt from the games, so it knows the First Four winners | `post_first_four` |
+| `scripts/draw_result_charts.py` | Redraws the two result charts on the front page from the saved scores | none |
+| `scripts/topics/team_traits_vs_finish.py` | The front-page table and chart of 12 team statistics, before and after accounting for seed | retrospective |
 | `scripts/run_game_model.py backtest`, then `compare` | Walk-forward forecasts of the [game model](game_model.md) and their scores against T-Rank | retrospective |
 | `scripts/run_bracket_evaluation.py` | The older ridge model walked forward from 2021, replaced by `score`. Writes `_<out-tag>` files | retrospective |
 | `scripts/run_pipeline.py` | The original data build and seed-group models. Writes `cbb_training_clean_<YYYYMMDD>.csv`, never the frozen file | none |
@@ -23,6 +25,9 @@ the play-in games. A score computed after the games is not prospective evidence.
 will be a `selection_sunday` run made before the 2027 tournament tips off.
 
 ## Confirming a match
+
+The published numbers were last reproduced with Python 3.12.10, numpy 2.5.3, pandas 3.0.6, scipy 1.18.1,
+scikit-learn 1.9.1 and matplotlib 3.11.2.
 
 - **`score`** checks the hashes of its three inputs against the frozen file and stops if one changed. It rewrites
   `reports/model_vs_seeds_powered.md`, two `data/processed/powered_*_2010_2026.csv` files and the calibration

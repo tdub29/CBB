@@ -37,7 +37,11 @@ folder. The 2026 field tables use the bracket projected in March 2026, not the f
 multiple-comparison correction. None of the 131 seed-group correlations and none of the 32 conference effects survive
 the pooled correction. Schedule strength within seed is borderline (95% interval -0.001 to +0.123).
 
+[robustness/team_traits_vs_finish.csv](robustness/team_traits_vs_finish.csv) holds the front-page chart: 12 statistics
+before and after accounting for seed. It averages the yearly correlations through 2026, so its values differ a little
+from the pooled ones above. Only the overall rating and offensive efficiency clear a correction for all 108 tests run
+(27 statistics, through 2025 and through 2026, with and without seed).
+
 ## Also here
 
-- [briefs/](briefs/README.md): illustrated March 2026 briefs, written before those checks.
-- [archive/](archive/README.md): dated audits and reports on older models.
+- [archive/](archive/README.md): dated audits, reports on older models and screenshots of March 2026 posts.

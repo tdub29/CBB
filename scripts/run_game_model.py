@@ -28,11 +28,9 @@ from src.game_model.evaluation import pooled_comparison, season_comparison  # no
 from src.game_model.features import SYSTEMS, build_features  # noqa: E402
 from src.game_model.model import fit_season, walk_forward  # noqa: E402
 from src.game_model.trank import TRANK_DIR, load_pregame_lines, match_games  # noqa: E402
-from src.visualization.season_comparison import save_season_comparison  # noqa: E402
 
 FORECASTS = ROOT / "data/interim/game_model/forecasts.csv"
 REPORTS = ROOT / "reports/game_model"
-FIGURE = ROOT / "reports/figures/game_model_vs_trank.png"
 WEIGHTS = ROOT / "models/game_model_2027.json"
 WEIGHTS_TOLERANCE = 1e-6
 
@@ -82,8 +80,6 @@ def compare(flags: argparse.Namespace) -> None:
     by_season = season_comparison(matched[matched.status.eq("compared")]).round(10)
     write_csv(by_season, REPORTS / "season_comparison.csv")
     write_json(REPORTS / "summary.json", rounded(summary))
-    overall = summary["seasons_2016_to_2026"]["log_loss"]
-    save_season_comparison(by_season, (overall["difference"], overall["ci_low"], overall["ci_high"]), FIGURE)
     print(by_season.round(4).to_string(index=False))
     for seasons in ("seasons_2016_to_2025", "seasons_2016_to_2026"):
         r, loss = summary[seasons], summary[seasons]["log_loss"]

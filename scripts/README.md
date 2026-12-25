@@ -9,6 +9,7 @@ Run everything from the project root, for example `python scripts/run_powered_co
 | `run_game_model.py` | Game model: walk-forward forecasts, comparison with T-Rank, and the 2027 weights |
 | `run_powered_comparison.py score` | Reproduces the bracket model's test against seed-pair win rates. Never run `select`: the model choice is frozen |
 | `predict_selection_sunday.py` | Bracket model's odds of reaching each round for a given bracket |
+| `draw_result_charts.py` | Redraws the two result charts on the front page from the saved scores |
 | `sensitivity_2026_inputs.py` | Repeats the frozen test with 2026 ratings refreshed to Selection Sunday |
 | `run_bracket_evaluation.py` | Older ridge model walked forward from 2021, replaced by `score` |
 | `run_analysis.py` | Older single-season holdout analysis, also run by `run_pipeline.py --holdout YEAR` |
@@ -33,6 +34,8 @@ Checks across topics:
 
 - `robustness_checks.py` rebuilds each published number, then adds bootstrap intervals, permutation tests and a
   multiple-comparison correction. It writes [reports/robustness/](../reports/robustness/robustness_summary.md).
+- `team_traits_vs_finish.py` compares 12 statistics with tournament finish before and after accounting for seed, and
+  draws the front-page chart.
 - `series_metric_inference.py` tests metric associations one tournament at a time, from a prepared input folder.
 
 Helpers: `*_analysis_common.py`, `position_group_features.py`, `add_center_porpag_feature.py` and
