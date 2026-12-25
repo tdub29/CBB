@@ -36,7 +36,7 @@ def test_write_csv_refuses_every_spelling_of_a_frozen_path(tmp_path) -> None:
     assert ok.exists()
 
 
-@pytest.mark.parametrize("module", ["scripts.fetch_tournament_games", "scripts.fetch_seed_history"])
+@pytest.mark.parametrize("module", ["scripts.data.fetch_tournament_games", "scripts.data.fetch_seed_history"])
 def test_refetch_scripts_never_target_frozen_files(module) -> None:
     mod = importlib.import_module(module)
     assert not is_frozen(mod.OUT_CSV) and not is_frozen(mod.OUT_MANIFEST)

@@ -1,23 +1,14 @@
-# External Data
+# External data
 
-Optional and legacy data. The main pipeline runs without these; optional columns are filled with 0 when absent.
+| Folder or file | What it is |
+|---|---|
+| [kaggle/](kaggle/README.md), [trank_pregame/](trank_pregame/README.md) | Game model inputs. They are not copied here, so each folder lists what to download |
+| `torvik_2026_selection_sunday/` | Torvik team tables through Selection Sunday 2025 and 2026, used by `scripts/sensitivity_2026_inputs.py` |
+| `trevor_2024_predictions_20240318.csv`, `trevor_2025_predictions_20250319.csv` | Round forecasts saved before the 2024 tournament and before the 2025 Round of 64, with manifests. Scored in the bracket model report |
+| `team_logos/` | Team logos for the 2026 field charts |
+| `sources/` | Team tables from [fetch_team_tables.py](../../scripts/data/fetch_team_tables.py), an alternative to `data/raw/sources/` |
+| `templates/` | `bracket_template.csv` shows the format for `run_pipeline.py --bracket`. `temp_2025_teams.csv` was the input of a one-time 2025 coach pull |
+| `legacy/` | Older coach-experience files. The current columns come from `data/raw/team_history_cache_enriched.csv`. See [COACH_FETCH_README.md](COACH_FETCH_README.md) |
 
-## Layout
-
-| Path | Role | Contents |
-|------|------|----------|
-| **sources/** | Fetched team tables | `trank_team_table_data_YYYY.csv`, `trank_team_table_data.csv` — per-year or combined from [fetch_team_tables.py](../../scripts/fetch_team_tables.py). Default output dir for fetch. |
-| **tests/** | Test / reference CSVs | Connecticut and other small test files used to validate pipeline outputs: `team_history_cache_connecticut_test.csv`, `coach_tournament_experience_connecticut_test.csv`, `test_connecticut.csv`, `test_teams.csv`. |
-| **legacy/** | Legacy coach experience | Superseded by `data/raw/team_history_cache_enriched.csv`. `coach_tournament_experience.csv` and `coach_2025_temp/` live here; [madness.py](../../src/pipelines/madness.py) still merges any `coach_tournament_experience*.csv` found under `data/external/` if coach columns are missing from the base table. |
-| **templates/** | Bracket and one-off inputs | `bracket_template.csv` (for `--bracket`), `temp_2025_teams.csv` (for fetch_coach_experience 2025 merge). |
-
-## File roles
-
-| File / pattern | Purpose |
-|----------------|---------|
-| `trank_team_table_data*.csv` | Team depth metrics; fetched by `scripts/fetch_team_tables.py`. Pipeline primary source is `data/raw/` per-year CSVs; these are an alternative source when present. |
-| `legacy/coach_tournament_experience*.csv` | Legacy coach experience file. Prefer `data/raw/team_history_cache_enriched.csv` (built by `scripts/enrich_team_history_cache.py`). |
-| `templates/bracket_template.csv` | Example bracket CSV for simulation: `--bracket data/external/templates/bracket_template.csv`. |
-| `cleanteam.xlsx`, `teamdata23.csv` | Optional holdout-year data (place at root if used). |
-
-See [docs/data_sources.md](../../docs/data_sources.md) for details and where to obtain files.
+The original pipeline runs without the optional tables and fills missing columns with 0. Where to get each file:
+[docs/data_sources.md](../../docs/data_sources.md).

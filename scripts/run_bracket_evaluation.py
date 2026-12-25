@@ -12,8 +12,8 @@ For each tournament Y (2021 onward, 2020 has none):
      committed bracket (likelier winner of every game).
   5. Score every game played against deterministic seed chalk and historical seed-pair rates.
 
-Writes reports/bracket_simulation_<report-year>_<tag>.md, data/processed/round_predictions_<Y>_<tag>.csv
-and reports/figures/bracket_calibration_<first>_<last>_<tag>.png, <tag> = --out-tag (default: today).
+Writes reports/archive/bracket_simulation_<report-year>_<tag>.md, data/processed/round_predictions_<Y>_<tag>.csv
+and reports/archive/figures/bracket_calibration_<first>_<last>_<tag>.png, <tag> = --out-tag (default: today).
 The untagged bracket_simulation_2025.md and round_predictions_<Y>.csv are the 2026-09-29 run, made
 before the charter on an earlier training CSV (sha256 8565be043d11155d); a rerun must not overwrite them.
 
@@ -321,7 +321,7 @@ def main() -> int:
     cal = {m: calibration_table(all_games, m) for m in ("model", "seed_pair")}
     ece = {m: expected_calibration_error(t) for m, t in cal.items()}
     first, last = years[0], years[-1]
-    fig_path = REPO_ROOT / f"reports/figures/bracket_calibration_{first}_{last}_{args.out_tag}.png"
+    fig_path = REPO_ROOT / f"reports/archive/figures/bracket_calibration_{first}_{last}_{args.out_tag}.png"
     save_calibration_plot(cal, fig_path, f"Game-level calibration, walk-forward {first}-{last} ({len(all_games)} games)")
 
     picks_rows = []
@@ -497,7 +497,7 @@ def main() -> int:
     lines.append("- Strength comes from a regression on tournament wins, a noisy target; a matchup model fit "
                  "directly on game outcomes is the natural next candidate.")
 
-    report_path = REPO_ROOT / f"reports/bracket_simulation_{args.report_year}_{args.out_tag}.md"
+    report_path = REPO_ROOT / f"reports/archive/bracket_simulation_{args.report_year}_{args.out_tag}.md"
     report_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Report written: {report_path}")
     print(f"Overall Brier model {o['brier_model']:.4f} | seed-pair {o['brier_seed_pair']:.4f} | chalk {o['brier_chalk']:.4f}")

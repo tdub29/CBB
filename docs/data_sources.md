@@ -1,202 +1,103 @@
-# Data Sources
+# Data sources
 
-## Data collection runtimes (estimated)
+Most tables come from [Bart Torvik](https://barttorvik.com). The game model's Kaggle and T-Rank files have their own
+pages: [kaggle/](../data/external/kaggle/README.md) and [trank_pregame/](../data/external/trank_pregame/README.md).
+What each committed file holds is in [data/](../data/README.md).
 
-| Script / step | Scope | Estimated runtime | Notes |
-|---------------|-------|-------------------|-------|
-| `scripts/fetch_team_tables.py` | Year range (default 2008–2025, ~18 years) | **~2–5 min** (HTTP) or **~5–15 min** (Playwright fallback) | Optional: fetches per-year CSVs from Bart Torvik. Not required if raw CSVs already exist. |
-| `scripts/populate_team_history_cache.py` | ~367 teams × all years | **~1.5–2 hours** | Scrapes team-history.php per team. Playwright required. |
-| `scripts/enrich_team_history_cache.py` | Local computation on cache | **~20 seconds** | Adds 4 coach-experience columns from existing cache data. |
-| `scripts/recompile_all_trank_team_tables.py` | Concat + 2 joins + filter | **~20 seconds** | Assembles all_trank_team_tables.csv from raw CSVs + enriched cache. |
-| Main pipeline (`run_pipeline.py` / `madness.py`) | Training data + models | **~10–25 min** with warm cache | Reads `all_trank_team_tables.csv` + `team_history_cache.csv`. |
-| **Full data refresh** (history cache rebuild + pipeline) | All teams × all years in cache | **~1.5–2.5 hours** | Run `python scripts/run_pipeline.py --refresh-team-history`. |
-| **Raw data prep only** (enrich + recompile) | Local | **~40 seconds** | Run `python scripts/run_pipeline.py --prep-raw`. |
+## Collection scripts and run times
 
----
+The committed tables are complete, so none of these are needed to reproduce the results.
 
-## Reference: Sacred Data (Bart Torvik data access)
+| Script | What it does | Estimated time |
+|---|---|---|
+| `scripts/data/fetch_team_tables.py` | Team tables per year, 2008 to 2025 | 2 to 5 min, or 5 to 15 min through a browser |
+| `scripts/data/populate_team_history_cache.py` | Coach, seed and finish for about 367 teams. Needs Playwright | 1.5 to 2 hours |
+| `scripts/data/fetch_player_stats.py` | Player season stats, all years | 3 to 4 min |
+| `scripts/data/fetch_tournament_games.py`, `scripts/data/fetch_seed_history.py` | Tournament games, written to `data/raw/refetch/<date>/` | not timed |
+| `python scripts/run_pipeline.py --prep-raw` | Coach-experience columns, then the assembled tables. No download | 40 sec |
+| `python scripts/run_pipeline.py` | Date-tagged training data and the original models | 10 to 25 min |
+| `python scripts/run_pipeline.py --refresh-team-history` | The same, after rebuilding the team-history cache | 1.5 to 2.5 hours |
 
-**Forum**: [Adam's WI Sports Blog – Sacred Data](https://adamcwisports.blogspot.com/p/data.html)
+Some scripts fall back to a real browser when the site blocks plain requests. To allow that:
+`pip install playwright && playwright install chromium`.
 
-Bart Torvik and others document how to access T-Rank data without scraping. Summary of useful patterns:
+## Rate limits and terms
 
-- **Bulk CSV/JSON**: Add `&csv=1` or `&json=1` to URL parameters (before any `#`). Many pages (T-Rank, team tables, SOS, etc.) support this.
-- **Team results (full season)**: `https://barttorvik.com/YYYY_team_results.csv` (or `.json`) — final/updated team stats by year.
-- **Team tables (height, experience, etc.)**: [team-tables_each.php](https://barttorvik.com/team-tables_each.php) — add `?csv=1` to download.
-- **Pre-tournament / time machine**: `/timemachine/team_results/YYYYMMDD_team_results.json.gz` for ratings as of a given date (e.g. Selection Sunday).
-- **Schedules**: `YYYY_super_sked.csv` / `YYYY_master_sked.csv`; game-level stats in `getgamestats.php?year=YYYY&csv=1`.
-- **Player stats**: `getadvstats.php?year=YYYY&csv=1`; column key: [pstatheaders.xlsx (Dropbox)](https://www.dropbox.com/s/ryugeykvntto5ji/pstatheaders.xlsx?dl=0). 2008–2009 may have different columns (play-by-play stats skipped).
+Use the bulk files below at a slow request rate, and do not scrape page by page. Follow Bart Torvik's terms of use.
+Torvik describes the bulk files on [Adam's WI Sports Blog](https://adamcwisports.blogspot.com/p/data.html).
 
-Avoid mass scraping; use these bulk endpoints and reasonable request rates. If blocked unintentionally, contact via the forum or Bart’s channels.
+| Data | Address |
+|---|---|
+| Most tables as CSV or JSON | Add `&csv=1` or `&json=1` to the page address, before any `#` |
+| Team results for a season | `https://barttorvik.com/YYYY_team_results.csv` or `.json` |
+| Team tables, with height and experience | [team-tables_each.php](https://barttorvik.com/team-tables_each.php) with `?csv=1` |
+| Ratings as of a date | `/timemachine/team_results/YYYYMMDD_team_results.json.gz` |
+| Schedules | `YYYY_super_sked.csv`, `YYYY_master_sked.csv` |
+| Game stats | `getgamestats.php?year=YYYY&csv=1` |
+| Player stats | `getadvstats.php?year=YYYY&csv=1`, with this [column key](https://www.dropbox.com/s/ryugeykvntto5ji/pstatheaders.xlsx?dl=0) |
 
----
+## Team tables
 
-## Primary: Bart Torvik
+`fetch_team_tables.py` pulls the regular-season table (`type=R`) for each year into `data/external/sources/`. The type
+and years are set in [configs/default.yaml](../configs/default.yaml), and 2020 is left out. Options:
 
-**URL**: [https://barttorvik.com](https://barttorvik.com)
+- `--year-start YYYY`, `--year-end YYYY`: limit the years
+- `--no-playwright`: skip the browser fallback
+- `--out-dir PATH`: write somewhere else
 
-The pipeline uses two Bart Torvik sources:
+If the script fails, open the [team tables page](https://barttorvik.com/team-tables_each.php), pick a year, save the
+table as `trank_team_table_data_YYYY.csv`, and put it in `data/external/sources/`. The column order is in
+[data_lineage.md](data_lineage.md#columns).
 
-| Source | Path / URL pattern | Description |
-|------|-------------|-------------|
-| Precompiled team tables | `data/raw/all_trank_team_tables.csv` | Base regular-season stats for all teams and years |
-| Team history | `https://barttorvik.com/team-history.php?team=Team+Name` | Year, coach, seed, finish, conf, records, and efficiency/four-factor history |
+## Coach experience
 
-**Year range**: 2008–2025 with 2020 excluded (configurable in `configs/default.yaml`).
+`python scripts/data/enrich_team_history_cache.py` computes four columns from `data/raw/team_history_cache.csv`:
 
-**Key columns (examples)**: Rk, Team, Conf, AdjOE, AdjDE, Barthag, EFG%, EFGD%, TOR, TORD, ORB, DRB, FTR, FTRD, 2P%, 2P%D, 3P%, 3P%D, Adj T., Rec, G, plus team-history columns like coach, seed, finish, ov_rec, conf_rec.
+| Column | Meaning |
+|---|---|
+| `coach_tourn_appearances_5y` | NCAA tournaments the head coach reached in the prior five tournament years, leaving out 2020 |
+| `coach_tourn_wins_5y`, `coach_tourn_losses_5y` | The coach's tournament wins and losses in those years |
+| `coach_years_with_program` | Years in a row with this program, including the current one |
 
-**Team-history cache**: The pipeline writes/reads `data/raw/team_history_cache.csv`. To force rebuild, run:
+The cache starts in 2008. Years with the program are therefore capped (6 in 2013, 19 in 2026) and understate longer
+tenures. The five-year counts are complete only from 2013, which is why the coach analyses start there.
 
-```bash
-python scripts/run_pipeline.py --refresh-team-history
-```
+The original pipeline adds `coach_tourn_win_pct_5y`, `coach_tourn_games_5y` and `coach_avg_wins_per_appearance`. An
+older fetch of the same data is described in [COACH_FETCH_README.md](../data/external/COACH_FETCH_README.md).
 
-**Usage constraints**: Scraping for personal/research use. Respect Bart Torvik's terms of use and rate limits.
+## Player stats
 
----
+`data/raw/player_stats/` has one file per year, 2008 to 2026 without 2020, plus `player_advanced_all.csv`. In total
+there are about 86,000 player seasons.
 
-## Optional: External team-depth data
+- **2008 to 2023:** files from the [toRvik-data repository](https://github.com/andreweatherman/toRvik-data)
+- **2024 on:** Torvik's `getadvstats.php`
 
-Place these in `data/external/`. The pipeline runs without them; they add features like EFFHGT, TALENT, EXP., etc.
+The columns match `bart_player_season(stat='advanced')` in the toRvik R package.
 
-### 1. `trank_team_table_data*.csv`
+**These stats include NCAA tournament games.** They are season totals, so for 2008 to 2025 tournament teams every rate
+is partly measured on the results. That affects anything built from them, such as `max_c_porpag` in the size study.
+The 2026 file was pulled before the 2026 tournament.
 
-- **Pattern**: `trank_team_table_data (N).csv` or `trank_team_table_data*.csv`
-- **Source**: Bart Torvik team-tables export from [team-tables_each.php](https://barttorvik.com/team-tables_each.php) (per year or combined). Fetched with `type=R` (regular season) by default; configurable via `ingestion.team_tables_type` in `configs/default.yaml`.
-- **Provides**: WINS, BLK%, BLKED%, AST%, OPAST%, 3PRATE, 3PRATED, EFFHGT, EXP., TALENT, ELITESOS.
-- **Usage**: Joined to master table by Team and Year.
+## Training data
 
-#### Automated ingestion
+`data/processed/cbb_training_clean.csv` has one row per team and year: Torvik's stats, coach experience, conference
+flags, seed, and outcomes (`result`, `round`, and flags from `Round2` to `Champ`). It is frozen and cannot be rebuilt.
+See [Frozen inputs](reproducibility.md#frozen-inputs).
 
-Optional maintenance workflow (not required for normal pipeline runs):
-
-```bash
-python scripts/fetch_team_tables.py
-```
-
-The script tries HTTP first, then falls back to Playwright if the site blocks requests (bot protection). Options:
-
-- `--year-start YYYY` / `--year-end YYYY` – limit year range
-- `--no-playwright` – skip Playwright fallback
-- `--out-dir PATH` – output directory (default: `data/external/sources/`)
-
-**Estimated runtime**: ~2–5 min (HTTP) or ~5–15 min (Playwright fallback) for full year range.
-
-Install Playwright for the fallback: `pip install playwright && playwright install chromium`
-
-#### Manual fallback
-
-If automation fails:
-
-1. Open [https://barttorvik.com/team-tables_each.php](https://barttorvik.com/team-tables_each.php)
-2. Select the year(s) if the page supports it
-3. Copy the table or use the site’s export, and save as CSV
-4. Save to `data/external/sources/` as `trank_team_table_data.csv` or `trank_team_table_data_YYYY.csv`
-5. Ensure columns align with: TEAM, ADJOE, ADJDE, BARTHAG, RECORD, WINS, GAMES, EFG, EFGD., FTRATE, FTRATED, TOV%, TOV%D, OREB%, OPOREB%, RAWT, 2P%, 2P%D, 3P%, 3P%D, BLK%, BLKED%, AST%, OPAST%, 3PRATE, 3PRATED, ADJ.T, AVGHGT, EFFHGT, EXP., YEAR, PAKE, PASE, TALENT, blank, FT%, OPFT%, PPPOFF, PPPDEF, ELITESOS
-
-### 2. `cleanteam.xlsx`
-
-- **Source**: Prepared Excel of 2023 tournament teams (or holdout year).
-- **Provides**: Pre-cleaned team roster/performance for holdout validation.
-- **Usage**: Loaded as `cbb2023` for prediction and validation.
-
-### 3. `teamdata23.csv`
-
-- **Source**: Team-level data for 2023 (aligned with cleanteam.xlsx).
-- **Provides**: Same structure as `trank_team_table_data` for the holdout year.
-- **Usage**: Joined to `cbb2023` for full feature set.
-
-### 4. Coach tournament experience
-
-Coach experience is now computed locally from `data/raw/team_history_cache.csv` (no external fetch needed):
+A new pipeline run writes `cbb_training_clean_YYYYMMDD.csv` instead. To make that file from an existing export:
 
 ```bash
-python scripts/enrich_team_history_cache.py
+python scripts/data/build_clean_training_data.py data/processed/cbbtrainingdata_20260308.csv
 ```
 
-This reads the team-history cache and writes `data/raw/team_history_cache_enriched.csv` with four columns:
+## Optional files for the R pipeline
 
-- **`coach_tourn_appearances_5y`**: NCAA tournaments the head coach appeared in over the prior 5 tournament years (2020 excluded).
-- **`coach_tourn_wins_5y`** / **`coach_tourn_losses_5y`**: Tournament W-L for that coach over those same seasons.
-- **`coach_years_with_program`**: Consecutive years (including current) the head coach has been at this program. The cache starts in 2008, so tenure is capped at the seasons since then (6 in 2013, 19 in 2026) and understates longer tenures. The 5-year tournament counts are complete only from 2013, which is why the coach analyses start there.
+The R pipeline can check its 2023 predictions if these are supplied. None are in the repository, and the step is skipped
+without them.
 
-The enriched cache is joined into `all_trank_team_tables.csv` by `recompile_all_trank_team_tables.py`. **Estimated runtime**: ~20 seconds (local computation, no network).
-
-**Derived (in pipeline)**: `coach_tourn_win_pct_5y`, `coach_tourn_games_5y`, and `coach_avg_wins_per_appearance`.
-
-**Legacy**: Any `coach_tournament_experience*.csv` under `data/external/` (e.g. `data/external/legacy/coach_tournament_experience.csv`) is still used as a fallback merge in `madness.py` if the columns are missing from the base table; the enriched-cache approach is preferred.
-
-#### Legacy fetch (deprecated)
-
-- **Pattern (legacy)**: `coach_tournament_experience.csv` or `coach_tournament_experience_YYYY.csv`
-- **Source**: Optional. Head coach NCAA tournament experience over the **last 5 years** (including the current season). **Easiest:** use the fetch script with `--fetch` (defaults to Bart Torvik [team-history.php](https://www.torvik.dev/reference/bart_team_history.php), same data as toRvik’s `bart_team_history`). Alternatively: [Sports Reference](https://www.sports-reference.com/cbb/coaches/) coach pages, or fill manually.
-- **Columns**: `Team`, `Year`, `coach_tourn_appearances_5y`, `coach_tourn_wins_5y`, `coach_tourn_losses_5y`, `coach_years_with_program`
-  - **Team**: Must match pipeline team names (same as in training data).
-  - **Year**: Season year (e.g. 2024 for 2023–24).
-  - **coach_tourn_appearances_5y**: Number of NCAA tournaments the team’s head coach appeared in over the previous 5 tournament years (e.g. for 2024, count 2019, 2021, 2022, 2023, 2024 — 2020 excluded per project convention).
-  - **coach_tourn_wins_5y** / **coach_tourn_losses_5y**: Tournament W–L for that coach over those same seasons.
-  - **coach_years_with_program**: Number of consecutive years (including current) the head coach has been at this program.
-- **Derived (in pipeline)**: The pipeline computes `coach_tourn_win_pct_5y` (wins/(wins+losses)), `coach_tourn_games_5y` (wins+losses), and `coach_avg_wins_per_appearance` (wins/appearances) from the above.
-- **Usage**: Joined to master table by (Team, year). Missing rows or missing file → features filled with 0.
-
-#### Building the file
-
-```bash
-# Template only (zeros)
-python scripts/fetch_coach_experience.py
-
-# Fetch from Bart Torvik (same source as pipeline; team names must match)
-python scripts/fetch_coach_experience.py --fetch
-
-# Fetch from Sports Reference instead
-python scripts/fetch_coach_experience.py --fetch --source sr
-```
-
-Torvik uses [team-history.php](https://barttorvik.com/team-history.php?team=Team+Name); team name must be an exact match (e.g. 'North Carolina', 'St.' for State). If fetch fails, fill manually from coach pages (e.g. [Sports Reference Coaches](https://www.sports-reference.com/cbb/coaches/)).
-
-**Estimated runtime**: ~1.5–2 hours for full fetch (~367 teams). See [COACH_FETCH_README.md](../data/external/COACH_FETCH_README.md).
-
----
-
-## Player advanced stats
-
-**Path**: `data/raw/player_stats/player_advanced_YYYY.csv` (per-year) and `player_advanced_all.csv` (combined)
-
-Individual player-level advanced season statistics from Bart Torvik, matching the `bart_player_season(stat='advanced')` output from the [toRvik R package](https://torvik.dev/reference/bart_player_season.php).
-
-- **Source (2008–2023)**: Pre-built parquet files from the [toRvik-data GitHub repo](https://github.com/andreweatherman/toRvik-data)
-- **Source (2024+)**: Bart Torvik CSV endpoint (`getadvstats.php?year=YYYY&csv=1`)
-- **Columns** (29): `player`, `pos`, `exp`, `team`, `conf`, `g`, `min`, `porpag`, `dporpag`, `ortg`, `adj_oe`, `drtg`, `adj_de`, `stops`, `obpm`, `dbpm`, `bpm`, `oreb`, `dreb`, `ast`, `to`, `blk`, `stl`, `ftr`, `pfr`, `rec`, `pick`, `year`, `id`
-- **Year range**: 2008–2026 (2020 excluded per project convention)
-- **Total records**: ~86,000 players across all years
-- **Includes NCAA tournament games**: these are end-of-season totals, so for 2008–2025 tournament teams `g` and every per-game rate cover the team's NCAA tournament games too (player `g` exceeds the team's regular-season `G` by about the number of tournament games played). Anything derived from them, such as `max_c_porpag` in the size analysis, is partly measured on tournament results. The 2026 file was pulled before the 2026 tournament.
-
-#### Fetching
-
-```bash
-python scripts/fetch_player_stats.py
-python scripts/fetch_player_stats.py --year-start 2024 --year-end 2025  # specific years only
-```
-
-**Estimated runtime**: ~3–4 minutes for all years (parquet downloads for 2008–2023, CSV for 2024+).
-
----
-
-## Clean training dataset (pipeline output)
-
-**Path**: `data/processed/cbb_training_clean.csv`
-
-Single prepped dataset for training and testing: one row per (Team, year), no duplicate column names, no redundant variables. Built automatically by the pipeline from the full training export.
-
-- **Variables**: All Bart Torvik base stats (AdjOE, AdjDE, Barthag, TOR, ORB, DRB, FTR, 2P%, 3P%, etc.), optional external (WINS, BLK%, EFFHGT, TALENT, …), coach experience derived from team history (coach_tourn_appearances_5y, coach_tourn_wins_5y, coach_tourn_losses_5y, coach_tourn_win_pct_5y, coach_tourn_games_5y, coach_avg_wins_per_appearance, coach_years_with_program), conference flags (Power6, B12, B10, …), seed.
-- **Outcomes**: `result`, `round`, and binary `Round2`, `S16`, `E8`, `F4`, `Ship`, `Champ`.
-- **Redundant columns removed**: Duplicate column names (first kept); year-specific "3P Rate *_3PR" / "3P Rate *_3PRD" columns are dropped (canonical `3P%`, `3PRATE`, `3PRATED` kept).
-
-To regenerate from an existing full export: `python scripts/build_clean_training_data.py [path/to/cbbtrainingdata_YYYYMMDD.csv]`
-
----
-
-## `holdout_actual_results` (optional)
-
-A manually maintained data frame or CSV with actual tournament results for the holdout year (Team, round). Used to compute out-of-sample RMSE for 2023 predictions. If absent, that validation step is skipped.
+| File or data frame | What it holds |
+|---|---|
+| `data/external/cleanteam.xlsx` | 2023 tournament teams |
+| `data/external/teamdata23.csv` | 2023 team stats, same layout as the team tables |
+| `holdout_actual_results` | Actual 2023 results, one row per team with its round |
