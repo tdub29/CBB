@@ -1,0 +1,18 @@
+# T-Rank season files for the comparison
+
+`scripts/run_game_model.py compare` reads the pregame win percentages that Bart Torvik's T-Rank saved for each
+game. They are in the season schedule files on [barttorvik.com](https://barttorvik.com), one per season:
+
+- `2016_super_sked.csv` to `2019_super_sked.csv`
+- `2021_super_sked.csv` to `2025_super_sked.csv`
+
+Download each one by hand from `https://barttorvik.com/YYYY_super_sked.csv`, in line with the site's terms, and
+put it in this folder under the same name. The site also offers the schedule as JSON; the script reads the CSV.
+The 2026 file is already in this repository at `data/raw/torvik_2026/2026_super_sked.csv` and is used from there.
+`--trank-dir` points the script at another folder.
+
+The files have no header. The script uses the last field, which holds the line as it stood before the game, for
+example `Iowa St. -9.7, 77-68 (79%)`. The similar line near the start of each row is recomputed later and is not
+used.
+
+The files belong to barttorvik.com and may not be redistributed here, so git ignores them.

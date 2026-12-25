@@ -1,0 +1,163 @@
+{
+  "difference": "model minus T-Rank, each season counted once; negative favors the model",
+  "seasons_2016_to_2025": {
+    "games": 24197,
+    "forecasts": 25214,
+    "coverage": 0.9596652653,
+    "games_left_out": {
+      "school name added later": 822,
+      "venue differs": 115,
+      "no T-Rank line on that date": 72,
+      "final score differs": 8
+    },
+    "mean_absolute_probability_gap": 0.0441541997,
+    "log_loss": {
+      "model": 0.561726539,
+      "trank": 0.5657754413,
+      "difference": -0.0040489024,
+      "ci_low": -0.0066753254,
+      "ci_high": -0.0014224793,
+      "sign_flip_p": 0.00390625,
+      "seasons": 9,
+      "seasons_ahead": 9
+    },
+    "brier": {
+      "model": 0.1911966421,
+      "trank": 0.1927981671,
+      "difference": -0.001601525,
+      "ci_low": -0.002630016,
+      "ci_high": -0.0005730341,
+      "sign_flip_p": 0.0078125,
+      "seasons": 9,
+      "seasons_ahead": 8
+    }
+  },
+  "seasons_2016_to_2026": {
+    "games": 26903,
+    "forecasts": 28015,
+    "coverage": 0.9603069784,
+    "games_left_out": {
+      "school name added later": 909,
+      "venue differs": 118,
+      "no T-Rank line on that date": 77,
+      "final score differs": 8
+    },
+    "mean_absolute_probability_gap": 0.0440483778,
+    "log_loss": {
+      "model": 0.5642982388,
+      "trank": 0.5681618306,
+      "difference": -0.0038635918,
+      "ci_low": -0.0062058864,
+      "ci_high": -0.0015212971,
+      "sign_flip_p": 0.001953125,
+      "seasons": 10,
+      "seasons_ahead": 10
+    },
+    "brier": {
+      "model": 0.1923165276,
+      "trank": 0.1938337643,
+      "difference": -0.0015172367,
+      "ci_low": -0.0024395795,
+      "ci_high": -0.000594894,
+      "sign_flip_p": 0.00390625,
+      "seasons": 10,
+      "seasons_ahead": 9
+    }
+  },
+  "sensitivity_checks_2016_to_2025": {
+    "added_schools_and_venue_differences_included": {
+      "games": 25134,
+      "forecasts": 25214,
+      "coverage": 0.9968271595,
+      "games_left_out": {
+        "no T-Rank line on that date": 72,
+        "final score differs": 8
+      },
+      "mean_absolute_probability_gap": 0.0445238957,
+      "log_loss": {
+        "model": 0.5602146065,
+        "trank": 0.5643986014,
+        "difference": -0.0041839949,
+        "ci_low": -0.0071574098,
+        "ci_high": -0.00121058,
+        "sign_flip_p": 0.0078125,
+        "seasons": 9,
+        "seasons_ahead": 8
+      },
+      "brier": {
+        "model": 0.1905596776,
+        "trank": 0.1921834945,
+        "difference": -0.001623817,
+        "ci_low": -0.0028351067,
+        "ci_high": -0.0004125273,
+        "sign_flip_p": 0.01171875,
+        "seasons": 9,
+        "seasons_ahead": 8
+      }
+    },
+    "trank_percentage_unrounded_where_possible": {
+      "games": 24197,
+      "forecasts": 25214,
+      "coverage": 0.9596652653,
+      "games_left_out": {
+        "school name added later": 822,
+        "venue differs": 115,
+        "no T-Rank line on that date": 72,
+        "final score differs": 8
+      },
+      "mean_absolute_probability_gap": 0.0441430236,
+      "log_loss": {
+        "model": 0.561726539,
+        "trank": 0.5657591898,
+        "difference": -0.0040326509,
+        "ci_low": -0.006625796,
+        "ci_high": -0.0014395057,
+        "sign_flip_p": 0.00390625,
+        "seasons": 9,
+        "seasons_ahead": 9
+      },
+      "brier": {
+        "model": 0.1911966421,
+        "trank": 0.192792199,
+        "difference": -0.0015955569,
+        "ci_low": -0.0026201055,
+        "ci_high": -0.0005710083,
+        "sign_flip_p": 0.0078125,
+        "seasons": 9,
+        "seasons_ahead": 8
+      }
+    },
+    "without_2016_to_2018": {
+      "games": 16043,
+      "forecasts": 16706,
+      "coverage": 0.9603136598,
+      "games_left_out": {
+        "school name added later": 571,
+        "venue differs": 82,
+        "final score differs": 7,
+        "no T-Rank line on that date": 3
+      },
+      "mean_absolute_probability_gap": 0.0465033118,
+      "log_loss": {
+        "model": 0.5635788852,
+        "trank": 0.5684202365,
+        "difference": -0.0048413513,
+        "ci_low": -0.0090750631,
+        "ci_high": -0.0006076395,
+        "sign_flip_p": 0.03125,
+        "seasons": 6,
+        "seasons_ahead": 6
+      },
+      "brier": {
+        "model": 0.1921182232,
+        "trank": 0.1940401857,
+        "difference": -0.0019219625,
+        "ci_low": -0.0035717741,
+        "ci_high": -0.000272151,
+        "sign_flip_p": 0.0625,
+        "seasons": 6,
+        "seasons_ahead": 5
+      }
+    }
+  }
+}

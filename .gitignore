@@ -33,3 +33,20 @@ data/raw/_staging/
 *.bak
 *.err
 tmp_*
+
+# Local assistant files; the public rules are in CONTRIBUTING.md
+/AGENTS.md
+/CLAUDE.md
+/CLAUDE.local.md
+/.agents/
+/skills-lock.json
+
+# Inputs that may not be redistributed
+/data/external/kaggle/*
+!/data/external/kaggle/README.md
+/data/external/trank_pregame/*
+!/data/external/trank_pregame/README.md
+
+# Working outputs and superseded builds kept on disk
+/data/interim/
+/data/processed/archive/
