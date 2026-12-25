@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from scripts.series_metric_inference import holm, rho, sign_flip
+from scripts.topics.series_metric_inference import holm, rho, sign_flip
 
 
 def test_adjust_for_seed_before_ranking():

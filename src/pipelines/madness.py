@@ -623,7 +623,7 @@ def parse_team_history_to_schema(html: str, team: str) -> pd.DataFrame:
 
     # Prefer table that has year + something coach-like.
     def _norm(s: str) -> str:
-        return _normalize_header(s).replace(" ", "").replace("–", "-")
+        return _normalize_header(s).replace(" ", "").replace("\u2013", "-")
 
     chosen = None
     for tbl in tables:
@@ -1314,7 +1314,7 @@ def fetch_tournament_table_only(
     for year in range(year_start, year_end + 1):
         if year in skip:
             continue
-        t = _fetch_table(year, "T")  # HTTP only (no Playwright) — main Bart page
+        t = _fetch_table(year, "T")  # HTTP only (no Playwright): main Bart page
         if t is not None:
             step = 25
             idx_drop = list(range(0, len(t), step))
@@ -1807,10 +1807,10 @@ def build_clean_training_dataset(full: pd.DataFrame) -> pd.DataFrame:
         out["Ship"] = (r >= 5).astype(int)
         out["Champ"] = (r == 6).astype(int)
 
-    # Split "Postseason rec" (e.g. "4–1") into postseason_wins and postseason_losses
+    # Split "Postseason rec" (e.g. "4-1", with a hyphen or an en dash) into postseason_wins and postseason_losses
     if "Postseason rec" in out.columns:
         rec = out["Postseason rec"].astype(str).str.strip()
-        parts = rec.str.split(r"[–\-]", n=1, regex=True)
+        parts = rec.str.split("[\u2013\\-]", n=1, regex=True)
         wins = parts.str.get(0).replace("", float("nan"))
         losses = parts.str.get(1).replace("", float("nan"))
         out["postseason_wins"] = pd.to_numeric(wins, errors="coerce")
@@ -2360,7 +2360,7 @@ def _validate_training_data(df: pd.DataFrame) -> None:
     year_range = (int(years.min()), int(years.max())) if len(years) else (None, None)
     print("Validation:")
     print(f"  Rows: {n}  Columns: {len(cols)}")
-    print(f"  Year range: {year_range[0]}–{year_range[1]}")
+    print(f"  Year range: {year_range[0]}-{year_range[1]}")
     if missing:
         print(f"  Missing required columns: {missing}")
     else:

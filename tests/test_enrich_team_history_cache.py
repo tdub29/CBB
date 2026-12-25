@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from scripts import enrich_team_history_cache as enrich
+from scripts.data import enrich_team_history_cache as enrich
 from src.frozen_inputs import REPO_ROOT
 
 EXPECTED_WL = {
@@ -88,7 +88,7 @@ def test_committed_enriched_cache_is_current_and_agrees_with_the_model_table(tmp
     monkeypatch.setattr(enrich, "OUT_PATH", out)
     assert enrich.main() == 0
     committed = REPO_ROOT / "data" / "raw" / "team_history_cache_enriched.csv"
-    assert out.read_bytes() == committed.read_bytes(), "rerun scripts/enrich_team_history_cache.py"
+    assert out.read_bytes() == committed.read_bytes(), "rerun scripts/data/enrich_team_history_cache.py"
 
     # The model table (src/pipelines/madness.py) maps R68 to no tournament, so on tournament rows the two
     # agree on wins and differ on appearances and losses by exactly the First Four losses in the window.

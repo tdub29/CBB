@@ -102,7 +102,7 @@ def parse_args() -> argparse.Namespace:
         help=(
             "Honest holdout evaluation: refit on seasons before YEAR from the existing "
             "data/processed/cbb_training_clean.csv (no data rebuild), score YEAR against the "
-            "historical seed lookup, and write reports/model_optimization_YYYYMMDD.md."
+            "historical seed lookup, and write reports/archive/model_optimization_YYYYMMDD.md."
         ),
     )
     parser.add_argument(
@@ -117,11 +117,11 @@ def run_raw_data_prep() -> None:
     """Run the raw-data preparation pipeline (enrich + recompile).
 
     Equivalent to running these scripts in order:
-      1. python scripts/enrich_team_history_cache.py
-      2. python scripts/recompile_all_trank_team_tables.py
+      1. python scripts/data/enrich_team_history_cache.py
+      2. python scripts/data/recompile_all_trank_team_tables.py
     """
     import subprocess
-    scripts_dir = project_root / "scripts"
+    scripts_dir = project_root / "scripts" / "data"
 
     print("=" * 60)
     print("RAW DATA PREP: Step 1 - Enrich team-history cache")

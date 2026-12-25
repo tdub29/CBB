@@ -22,8 +22,8 @@ paths:
   team_history_cache_enriched: "data/raw/team_history_cache_enriched.csv"
   trank_postseason_final: "data/raw/trank_postseason_final.csv"
   models: models
-  reports: reports
-  figures: reports/figures
+  reports: reports/archive  # run-tagged pipeline reports
+  figures: reports/archive/figures
   output_training_csv: "data/processed/cbbtrainingdata"
   output_training_research: "data/processed/cbbtrainingdata_last2seasons"  # recent slice for feature engineering/research
   output_training_clean: "data/processed/cbb_training_clean"  # single clean dataset: no duplicate vars/rows, all outcomes

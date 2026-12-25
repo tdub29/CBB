@@ -41,8 +41,8 @@ from src.visualization.palette import (  # noqa: E402
 
 
 DEFAULT_INPUT = "data/processed/cbb_training_clean.csv"
-DEFAULT_REPORT_DIR = "reports"
-DEFAULT_FIGURES_DIR = "reports/figures"
+DEFAULT_REPORT_DIR = "reports/archive"
+DEFAULT_FIGURES_DIR = "reports/archive/figures"
 DEFAULT_MODEL_DIR = "models"
 DEFAULT_HOLDOUT_YEAR = 2025
 DEFAULT_CV_FOLDS = 10
@@ -53,7 +53,7 @@ RIDGE_ALPHA_GRID = [0.01, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0]
 
 # PAKE and PASE are tournament wins MINUS expectation, so they are computed from the
 # result this script predicts. round = E[wins|seed] + PASE reconstructs the target exactly
-# on 100% of rows. They were filed under "Schedule" in docs/modeling_plan.md:37 and so
+# on 100% of rows. They were filed under "Schedule" in docs/archive/modeling_plan.md:37 and so
 # never reached OUTCOME_COLUMNS, which is how they got into the feature sets.
 UNUSED_CANDIDATES = ["ELITESOS", "FT%", "OPFT%", "PPPOFF", "PPPDEF"]
 ENGINEERED_FEATURES = ["eff_ratio", "seed_barthag", "coach_seed"]
@@ -1223,7 +1223,7 @@ def main(argv: list[str] | None = None) -> int:
     lines.append(f"- random_state: `{args.random_state}`")
     lines.append("- selection metric: season-grouped CV MSE on the 0-6 wins target. MSE is kept for "
                  "continuity only; bracket-level selection uses Brier, log loss and calibration "
-                 "(`reports/bracket_simulation_*.md`).")
+                 "(`reports/archive/bracket_simulation_*.md`).")
     lines.append("")
     lines.append("## Section 1: Data Profile")
     lines.append(f"- dataset_shape: `{df.shape[0]} rows x {df.shape[1]} columns`")

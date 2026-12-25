@@ -2,7 +2,7 @@
 
 Consistent, descriptive names for data frames and key variables used across the pipelines.
 
-## Data Frames (ingestion → modeling)
+## Data Frames (ingestion to modeling)
 
 | Variable | Description |
 |----------|-------------|
@@ -23,7 +23,7 @@ Consistent, descriptive names for data frames and key variables used across the 
 | `team_history_cache` | Scraped team history: team, year, coach, seed, finish, conf per team-year |
 | `team_history_cache_enriched` | Cache + 4 coach experience columns (appearances_5y, wins_5y, losses_5y, years_with_program) |
 | `trank_postseason_final` | Concatenated postseason records (all years, headerless) |
-| `all_trank_team_tables` | Master assembled table: base stats + postseason rec + enriched history (49 cols) |
+| `all_trank_team_tables` | Master assembled table: base stats + postseason rec + enriched history (50 columns) |
 | `all_trank_team_tables_tournament` | Filtered to tournament teams only (finish IS NOT NULL) |
 
 ## Holdout / validation
@@ -42,7 +42,7 @@ Consistent, descriptive names for data frames and key variables used across the 
 | Variable | Description |
 |----------|-------------|
 | `general_model` | Best general linear model (jackknife LOO) |
-| `training_seed_N` | Training subset for seed-tier N (e.g. seeds 1–2) |
+| `training_seed_N` | Training subset for seed-tier N (e.g. seeds 1 and 2) |
 | `holdout_seed_N` | Holdout subset for seed-tier N |
 | `model_seed_N` | Fitted model for seed-tier N |
 | `best_general_mse` | MSE of best general model |
@@ -55,8 +55,8 @@ Consistent, descriptive names for data frames and key variables used across the 
 | `predround` | General model predicted round |
 | `seedpred` | Seed-model predicted round |
 | `coach_tourn_appearances_5y` | Number of NCAA tournaments head coach was in (prior 5 years) |
-| `coach_tourn_wins_5y` | Coach’s NCAA tournament wins in prior 5 years |
-| `coach_tourn_losses_5y` | Coach’s NCAA tournament losses in prior 5 years |
+| `coach_tourn_wins_5y` | Coach's NCAA tournament wins in prior 5 years |
+| `coach_tourn_losses_5y` | Coach's NCAA tournament losses in prior 5 years |
 | `coach_years_with_program` | Consecutive years head coach has been at this program |
 | `coach_tourn_win_pct_5y` | Coach tournament win rate (prior 5y); 0 when no games |
 | `coach_tourn_games_5y` | Coach tournament games played (prior 5y): wins + losses |

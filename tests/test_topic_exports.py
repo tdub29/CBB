@@ -8,7 +8,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-SCRIPTS_DIR = Path(__file__).resolve().parents[1] / "scripts"
+SCRIPTS_DIR = Path(__file__).resolve().parents[1] / "scripts" / "topics"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
@@ -35,7 +35,7 @@ def test_export_copy_leaves_the_plotting_table_alone() -> None:
 
 
 def test_committed_field_tables_point_at_logos_inside_the_repo() -> None:
-    tables = sorted((sac.REPO_ROOT / "reports").glob("*_2026_field_table.csv"))
+    tables = sorted((sac.REPO_ROOT / "reports" / "topics").glob("*/*_2026_field_table.csv"))
     assert tables
     for csv in tables:
         table = pd.read_csv(csv)

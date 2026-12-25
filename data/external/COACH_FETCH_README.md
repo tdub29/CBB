@@ -1,37 +1,24 @@
-# Coach tournament experience data
+# Coach tournament experience: the older fetch
 
-`coach_tournament_experience.csv` provides head coach NCAA tournament experience over the last 5 years (appearances, wins, losses) and years with program per (Team, Year). The pipeline merges it automatically when present.
+Use `python scripts/data/enrich_team_history_cache.py` instead. It computes the same columns from
+`data/raw/team_history_cache.csv` in about 20 seconds, with no download.
 
-## Current status
+The older scripts fetch each coach's NCAA tournament appearances, wins and losses over five years, plus years with the
+program, for each team and year. The original pipeline reads `coach_tournament_experience*.csv` only when those columns
+are missing from its base table.
 
-- **Template exists**: 5,607 rows (Team, Year) with coach columns. Values are 0 until fetched.
-- **Fetch blocked**: Bart Torvik serves "Verifying Browser" to automated HTTP requests; both R (httr) and Python (requests) get blocked.
-- **Playwright option**: Python script can use Playwright to bypass.
+Bart Torvik's site answers plain requests with a browser check, so R and Python requests are blocked. A real browser
+session through Playwright gets past it:
 
-## Estimated runtime
+```bash
+pip install playwright && playwright install chromium
+python scripts/data/fetch_coach_experience.py --fetch --playwright --max-teams 20   # trial run, 5 to 10 minutes
+python scripts/data/fetch_coach_experience.py --fetch --playwright                  # about 367 teams, 1.5 to 2 hours
+```
 
-- **Full fetch (~367 teams)**: **~1.5–2 hours** (observed ~92 min in practice).
-- **Test run** (e.g. `--max-teams 20`): **~5–10 min**.
+Other routes:
 
-## How to populate
-
-### Option A: R + toRvik (recommended if you have Rtools)
-
-1. Install Rtools 4.4 from https://cran.r-project.org/bin/windows/Rtools/
-2. In R: `remotes::install_github("andreweatherman/toRvik")`
-3. Run: `Rscript scripts/fetch_coach_experience.R`
-
-### Option B: Python + Playwright
-
-1. `pip install playwright && playwright install chromium`
-2. Run: `python scripts/fetch_coach_experience.py --fetch --playwright`
-3. Full run (~367 teams) takes ~1.5–2 hours. Test with `--max-teams 20` first (~5–10 min).
-
-### Option C: R without toRvik (httr + rvest)
-
-The R script falls back to httr+rvest when toRvik is missing, but Torvik blocks this too. Use Playwright instead.
-
-### Option D: Manual
-
-1. Run `python scripts/fetch_coach_experience.py` (no --fetch) to ensure template exists.
-2. Fill values from [Sports Reference coach pages](https://www.sports-reference.com/cbb/coaches/).
+- **R:** install Rtools 4.4, run `remotes::install_github("andreweatherman/toRvik")`, then
+  `Rscript scripts/data/fetch_coach_experience.R`.
+- **By hand:** run `python scripts/data/fetch_coach_experience.py` to write a template of zeros, then fill it from
+  [Sports Reference coach pages](https://www.sports-reference.com/cbb/coaches/).
