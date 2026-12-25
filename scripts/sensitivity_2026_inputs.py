@@ -9,6 +9,7 @@ It does not touch the frozen selection or the pre-registered result; it is repor
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -38,6 +39,7 @@ def refreshed_training(year: int, pull: Path) -> pd.DataFrame:
 
 def frozen_test(raw: pd.DataFrame) -> dict:
     out = REPO_ROOT / "data/interim/_sensitivity_training.csv"
+    out.parent.mkdir(parents=True, exist_ok=True)
     raw.to_csv(out, index=False)
     try:
         args = SimpleNamespace(training_csv=str(out), games_csv="data/raw/tournament_games.csv",
@@ -56,6 +58,7 @@ def frozen_test(raw: pd.DataFrame) -> dict:
 
 
 def main() -> int:
+    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     base = frozen_test(pd.read_csv(REPO_ROOT / "data/processed/cbb_training_clean.csv"))
     fresh = frozen_test(refreshed_training(2026, PULL / "trank_2026_through_20260315.csv"))
     for name, s in (("as scored (2026-03-05 export)", base), ("2026 refreshed to Selection Sunday", fresh)):

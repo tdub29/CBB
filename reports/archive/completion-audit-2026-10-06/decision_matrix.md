@@ -2,7 +2,7 @@
 
 The pre-registered question has a final, reproducible answer that 2008-2026 data cannot sharpen: log5's edge
 over seed-pair rates is not established. This page sets out what the test supports and where it stops. Full
-write-up: [model_vs_seeds_powered.md](../model_vs_seeds_powered.md).
+write-up: [model_vs_seeds_powered.md](../../model_vs_seeds_powered.md).
 
 ## Summary by axis
 

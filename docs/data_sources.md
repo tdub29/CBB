@@ -73,8 +73,7 @@ there are about 86,000 player seasons.
 - **2008 to 2023:** files from the [toRvik-data repository](https://github.com/andreweatherman/toRvik-data)
 - **2024 on:** Torvik's `getadvstats.php`
 
-The columns match `bart_player_season(stat='advanced')` in the
-[toRvik R package](https://torvik.dev/reference/bart_player_season.php).
+The columns match `bart_player_season(stat='advanced')` in the toRvik R package.
 
 **These stats include NCAA tournament games.** They are season totals, so for 2008 to 2025 tournament teams every rate
 is partly measured on the results. That affects anything built from them, such as `max_c_porpag` in the size study.

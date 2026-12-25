@@ -18,8 +18,8 @@ LONG_DASHES = ("\u2013", "\u2014")
 
 
 def skipped(folder: str) -> bool:
-    """Hidden folders hold tool settings, and archive folders hold dated records."""
-    return folder.startswith(".") or folder == "archive"
+    """Hidden folders hold tool settings, not project files."""
+    return folder.startswith(".")
 
 
 def project_files() -> list[Path]:
@@ -52,7 +52,8 @@ def test_markdown_links_resolve_and_use_plain_dashes(page: Path) -> None:
     targets = [unquote(a or b).split("#")[0] for a, b in LINK.findall(text)]
     missing = [t for t in targets if t and not re.match(r"[a-z]+:", t) and not (page.parent / t).exists()]
     assert not missing
-    assert not [dash for dash in LONG_DASHES if dash in text]
+    if "archive" not in page.relative_to(ROOT).parts:  # archived pages keep their original wording
+        assert not [dash for dash in LONG_DASHES if dash in text]
 
 
 def test_no_private_paths() -> None:
