@@ -34,6 +34,5 @@ To rebuild the assembled tables: `python scripts/run_pipeline.py --prep-raw`.
 | `all_trank_team_tables_recompiled.csv` | Earlier copy of the final table, before 2026 was added |
 | `pipeline_runs/` | March 2026 pipeline pulls, read by [rebuild_from_raw.py](../../scripts/data/rebuild_from_raw.py) |
 | `samples/` | One saved T-Rank page, from [inspect_trank_page.py](../../scripts/archive/inspect_trank_page.py) |
-| `validation/` | Saved counts from earlier data checks |
 
 `_staging/` and `refetch/` appear only when a script needs them.
