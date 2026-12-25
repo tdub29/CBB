@@ -5,7 +5,7 @@
 | [raw/](raw/README.md) | Source tables, and the assembled team tables built from them |
 | [processed/](processed/README.md) | The frozen training file, model predictions and topic samples |
 | [external/](external/README.md) | Files from outside the main pipeline: game model inputs, archived ratings and forecasts, optional and older tables |
-| `interim/` | Scratch space for `scripts/sensitivity_2026_inputs.py`. Not committed |
+| `interim/` | Scratch space that scripts create when they need it. Not committed |
 
 ## How the files connect
 
