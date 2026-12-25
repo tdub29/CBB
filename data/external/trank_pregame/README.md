@@ -15,9 +15,9 @@ The published results use files downloaded on December 25, 2026. T-Rank can reco
 download may differ. [SHA256SUMS](SHA256SUMS) lists their hashes, and `sha256sum -c SHA256SUMS` in this folder checks
 yours.
 
-The files have no header. The script uses the last field, which holds the line as it stood before the game, for
-example `Iowa St. -9.7, 77-68 (79%)`. The similar line near the start of each row is recomputed later and is not
-used.
+The files have no header. The script uses the last field, which holds the saved pregame line, for example
+`Iowa St. -9.7, 77-68 (79%)`. The similar line near the start of each row is recomputed later and is not used.
+For 2016 to 2018 the last field was probably recomputed later too.
 
 The files for the other seasons belong to barttorvik.com and are not copied here, so git ignores them. The 2026
 file was committed earlier as the source record of the 2026 data build.

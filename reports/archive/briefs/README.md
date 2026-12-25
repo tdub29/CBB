@@ -14,5 +14,5 @@ seed-adjusted, correlations and was not tested.
 - [Team size](team-size-analysis.pdf)
 - [Turnovers and blocks](turnovers-and-blocks.pdf)
 
-Current results are in [reports/](../../README.md), and the limits of the source data are in
-[docs/reproducibility.md](../../../docs/reproducibility.md#limits-of-the-source-data).
+Current results are in [reports/](../../README.md), and notes on the source data are in
+[docs/reproducibility.md](../../../docs/reproducibility.md#notes-on-the-source-data).

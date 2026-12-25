@@ -14,8 +14,8 @@ comparison is a walk-forward backtest, and the model's design was chosen on the 
 Lower is better, so a negative difference favors the game model. The gap is 0.7% of T-Rank's log loss. Figures
 are rounded one by one, so columns may not subtract exactly.
 
-2026 was scored first, on its own. With it the difference is -0.0039 (-0.0062 to -0.0015) over ten seasons and
-26,903 games.
+2026 was scored first, on its own. The design was chosen on that season too. With 2026 added, the difference is
+-0.0039 (-0.0062 to -0.0015) over ten seasons and 26,903 games.
 
 ## Season by season
 
@@ -76,9 +76,9 @@ Looked at after scoring, on the same nine seasons:
 - **The gap needs both parts of the model.** Against the same T-Rank probabilities, KenPom's ranking alone
   scores +0.0014, KenPom's with the scoring rating 0.0000, and the 15 rankings alone -0.0021
   (-0.0050 to +0.0008). None of these is a clear difference.
-- **It does not come from a few games.** The two forecasts differ by more than 10 points in 9% of games, which
+- **It does not come only from a few games.** The two forecasts differ by more than 10 points in 9% of games, which
   supply 43% of the gap. On the other games it is -0.0026 (-0.0038 to -0.0013).
-- **It does not come from two seasons.** 2019 and 2022 supply 53% of the gap. Without them it is -0.0025
+- **It does not come only from two seasons.** 2019 and 2022 supply 53% of the gap. Without them it is -0.0025
   (-0.0037 to -0.0012).
 - **No sign that later results leaked in.** The rankings show no trace of games from the day they are dated or
   later, and the scoring rating stops at the day before. The gap is larger on days when a ranking is dated: -0.0069

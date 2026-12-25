@@ -13,6 +13,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 TEXT_SUFFIXES = {".bat", ".csv", ".json", ".md", ".py", ".R", ".toml", ".txt", ".yaml", ".yml"}
 LINK = re.compile(r"\]\(<?([^)\s>]+)|<img[^>]+src=\"([^\"]+)")
+HEADING = re.compile(r"^#+ +(.+?) *$", re.MULTILINE)
 PRIVATE_PATH = re.compile(r"[A-Za-z]:[\\/]+Users[\\/]")
 LONG_DASHES = ("\u2013", "\u2014")
 
@@ -42,6 +43,12 @@ FILES = project_files()
 MARKDOWN = [f for f in FILES if f.suffix == ".md"]
 
 
+def anchors(page: Path) -> set[str]:
+    """The link names GitHub gives a page's headings."""
+    titles = HEADING.findall(page.read_text(encoding="utf-8"))
+    return {re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-") for title in titles}
+
+
 def test_the_front_page_is_checked() -> None:
     assert ROOT / "README.md" in MARKDOWN
 
@@ -49,9 +56,12 @@ def test_the_front_page_is_checked() -> None:
 @pytest.mark.parametrize("page", MARKDOWN, ids=lambda p: p.relative_to(ROOT).as_posix())
 def test_markdown_links_resolve_and_use_plain_dashes(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
-    targets = [unquote(a or b).split("#")[0] for a, b in LINK.findall(text)]
-    missing = [t for t in targets if t and not re.match(r"[a-z]+:", t) and not (page.parent / t).exists()]
-    assert not missing
+    links = [link for a, b in LINK.findall(text) if not re.match(r"[a-z]+:", link := unquote(a or b))]
+    for link in links:
+        path, _, anchor = link.partition("#")
+        target = page.parent / path if path else page
+        assert target.exists(), link
+        assert not anchor or target.suffix != ".md" or anchor in anchors(target), link
     if "archive" not in page.relative_to(ROOT).parts:  # archived pages keep their original wording
         assert not [dash for dash in LONG_DASHES if dash in text]
 

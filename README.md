@@ -19,8 +19,8 @@ seasons from 2016 to 2025 (2020 is left out). Lower is better. The average diffe
 with a 95% interval of -0.0067 to -0.0014. Adding 2026, which was scored first, gives -0.0039 over ten seasons.
 
 **How it was tested.** Each season's weights come from earlier seasons only. Every ranking is dated no later than
-game day, and every result comes from an earlier day. The model's design was chosen on these same seasons. The 2027
-season is a separate test: the weights are already fixed in
+game day, and every result comes from an earlier day. The model's design was chosen on these same seasons, 2026
+included. The 2027 season is a separate test: the weights are already fixed in
 [models/game_model_2027.json](models/game_model_2027.json) and will be scored once, against a model that uses only
 KenPom's ranking and home court ([plan](docs/game_model.md#the-2027-test)).
 

@@ -34,7 +34,7 @@ on earlier seasons. For 2027 they are 60 days and 5.
 
 Against T-Rank's pregame probabilities, the model had a lower log loss in all nine seasons from 2016 to 2025
 (2020 is left out): [reports/game_model_vs_trank.md](../reports/game_model_vs_trank.md). The design was chosen on
-those seasons, and each season's weights come from earlier ones.
+those seasons and 2026, and each season's weights come from earlier ones.
 
 ## The 2027 test
 
@@ -44,18 +44,18 @@ games, against a second model that uses only KenPom's ranking and home court. Th
 same games (weights 1.2249 and 0.4708).
 
 The 95% interval is the difference plus or minus 0.0055, set in advance from how much the gap varied between past
-seasons. The result stands whichever way it goes: confirmed if the interval favors the game model, withdrawn if it
-favors the KenPom model, and otherwise not confirmed. One season has 48% power for a gain equal to the past one,
-0.0054.
+seasons. The result stands whichever way it goes: confirmed if the whole interval favors the game model, withdrawn if
+the whole interval favors the KenPom model, and otherwise not confirmed. One season has 48% power for a gain of
+0.0054, the game model's average lead over the KenPom model from 2016 to 2026.
 
 A ranking that covers under 95% of the 2027 games is dropped, and the blend is refitted on the same training games. The
-test is not run if KenPom's ranking is the one dropped, if fewer than 10 rankings remain, or if Kaggle has no complete
+test is not run if KenPom's ranking is dropped, if fewer than 10 rankings remain, or if Kaggle has no complete
 release by December 31, 2027.
 
 ## Run it
 
 ```bash
-python scripts/run_game_model.py backtest   # forecasts for every season, about 10 minutes
+python scripts/run_game_model.py backtest   # forecasts for every season, about 12 minutes
 python scripts/run_game_model.py compare    # scores against T-Rank, written to reports/game_model/
 python scripts/run_game_model.py fit        # refit the 2027 weights and check them against the saved file
 ```

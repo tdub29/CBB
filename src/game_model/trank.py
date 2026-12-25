@@ -17,7 +17,7 @@ from .data import KEYS, ROOT, input_file, kaggle_csv
 
 TRANK_DIR = ROOT / "data/external/trank_pregame"
 TRANK_2026_FILE = ROOT / "data/raw/torvik_2026/2026_super_sked.csv"
-# Saved before the game, e.g. "Iowa St. -9.7, 77-68 (79%)".
+# The saved pregame line, e.g. "Iowa St. -9.7, 77-68 (79%)".
 PREGAME_LINE = re.compile(r"^(?P<favorite>.+) -\d+(?:\.\d+)?, \d+-\d+ \((?P<percent>\d+)%\)$")
 
 RENAMED = {  # T-Rank's name and Kaggle's, for the seven schools no Kaggle spelling covers
@@ -62,8 +62,8 @@ def unrounded(points: tuple[float, float], percent: int) -> float:
 def read_pregame_lines(path: Path, season: int, day_zero: datetime, lookup: Callable[[str], int | None]) -> pd.DataFrame:
     """T-Rank's saved pregame chance for every game between two known teams, seen from the lower TeamID.
 
-    The file has no header. The last field holds the line as it stood before the game; the line near the front
-    of each row is recomputed later and is not used. The second team listed is at home unless field 7 is 1.
+    The file has no header. The last field holds the saved pregame line; the line near the front of each
+    row is recomputed later and is not used. The second team listed is at home unless field 7 is 1.
     """
     games = []
     with path.open(encoding="utf-8", newline="") as handle:
