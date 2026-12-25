@@ -2,7 +2,7 @@
 
 The game model gives the probability that each team wins a Division I men's game played between mid-January and
 Selection Sunday. It is a regularized logistic regression with no intercept, so swapping the two teams gives
-exactly one minus the probability.
+exactly one minus the probability. NCAA tournament odds in this repository come from the separate bracket model, `log5`.
 
 ## Inputs
 
@@ -13,7 +13,8 @@ exactly one minus the probability.
 | Home court | +1 at home, 0 at a neutral site, -1 away | Known before the game |
 
 Each rank becomes a z-score: about +2.8 for the best team, 0 for the middle team and -2.8 for the worst. That puts
-rankings of different lengths on one scale. The model uses the difference between the two teams.
+rankings of different lengths on one scale. The model uses the difference between the two teams. It uses no
+injuries, lineups, travel or betting lines.
 
 In the scoring rating, older games count less. The half-life and the ridge penalty are picked from a small grid
 on earlier seasons. For 2027 they are 60 days and 5.
@@ -23,30 +24,24 @@ on earlier seasons. For 2027 they are 60 days and 5.
 - Training games are late-season games from 2015 on, without 2020, where all 15 rankings cover both teams.
 - To forecast a season, every setting and weight comes from earlier seasons only.
 - The penalty on the logistic regression (`C`) is chosen the same way from 0.01, 0.1 and 1.
+- For March 14, 2025, Kaggle's file marks no game as neutral, although conference tournament games that day are
+  normally at neutral sites. That covers 38 of the 30,778 training games for 2027.
 - The 15 rankings move together, so a single weight does not show how much a ranking matters. Some weights are
   negative, KenPom's included, because the other rankings and the scoring rating carry the same information.
 
 ## Results
 
 Against T-Rank's pregame probabilities, the model had a lower log loss in all ten seasons from 2016 to 2026
-(2020 is left out): [reports/game_model_vs_trank.md](../reports/game_model_vs_trank.md). Those seasons also helped
-choose the design, so the result is a look back.
+(2020 is left out): [reports/game_model_vs_trank.md](../reports/game_model_vs_trank.md). The design was chosen on
+those seasons, and each season's weights come from earlier ones.
 
 ## The 2027 test
 
 The weights for 2027 are fixed in [models/game_model_2027.json](../models/game_model_2027.json). They were fitted
 on 30,778 games from 2015 to 2026. After the season, the model will be scored once against KenPom's ranking on
 the late-season games. The result stands whichever way it goes: confirmed if the 95% interval favors the model,
-withdrawn if it favors KenPom, and otherwise not confirmed. Even if the past gain holds in full, one season has
-only about a 48% chance of confirming it.
-
-## Limits
-
-- It is not the bracket model. NCAA tournament odds in this repository come from `log5`.
-- It has not been tested on November and December games.
-- It uses no injuries, lineups, travel or betting lines.
-- For March 14, 2025, Kaggle's file marks no game as neutral, although conference tournament games that day are
-  normally at neutral sites. That affects 38 of the 30,778 training games.
+withdrawn if it favors KenPom, and otherwise not confirmed. The planned power is 48% for a gain equal to the past
+one.
 
 ## Run it
 

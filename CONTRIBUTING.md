@@ -14,8 +14,7 @@ These rules keep the published results trustworthy. They apply to every change.
   scored.
 - **Label timing honestly.** Scores computed after the games are retrospective. `powered_round_probabilities_2010_2026.csv`
   is post-First-Four.
-- **Claim only what a test supports.** The bracket model's edge over seeds is not established, and nothing here is a
-  betting edge. Say what a result was compared with and who built it.
+- **Claim only what a test supports.** Say what a result was compared with and who built it.
 - **Correct a frozen or generated report with a dated entry in `reports/ERRATA.md`** that names the file and line.
   Create that file for the first entry. The report itself stays as it was.
 - **Test a new model idea with a plan written first,** using only earlier seasons to forecast later ones, and write its

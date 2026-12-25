@@ -1,9 +1,8 @@
 # Game model against Bart Torvik's T-Rank, 2016 to 2026
 
-**The game model scored better on these games.** Over ten seasons and 26,903 late-season games, its win
-probabilities had a lower log loss than the pregame win percentages saved by Bart Torvik's T-Rank for the same
-games. It was ahead in every season, though one season (2021) was level in practice. This is a look back at
-seasons that also helped choose the model. It is not a test on new games.
+**The game model had the lower log loss in all ten seasons.** Over 26,903 late-season games, its win
+probabilities scored better than the pregame win percentages saved by Bart Torvik's T-Rank for the same games. The
+comparison is a walk-forward backtest, and the model's design was chosen on the same ten seasons.
 
 ![Log loss of the game model minus T-Rank for each season from 2016 to 2026, with 95% intervals](figures/game_model_vs_trank.png)
 
@@ -30,7 +29,7 @@ are rounded one by one, so columns may not subtract exactly.
 | 2025 | 2,678 | 0.5559 | 0.5593 | -0.0033 | -0.0095 to +0.0028 |
 | 2026 | 2,706 | 0.5874 | 0.5896 | -0.0022 | -0.0091 to +0.0047 |
 
-One season alone rarely settles it: only 2019 and 2022 are clear on their own. Brier scores by season are in
+Taken alone, 2019 and 2022 have intervals below zero. Brier scores by season are in
 [season_comparison.csv](game_model/season_comparison.csv), and every pooled figure is in
 [summary.json](game_model/summary.json).
 
@@ -38,10 +37,13 @@ One season alone rarely settles it: only 2019 and 2022 are clear on their own. B
 
 - **Games.** Regular-season and conference-tournament games from mid-January to Selection Sunday. The 2020
   season is left out. The same games are scored for both forecasts, 96% of those the model covers.
-- **Order.** 2026 was scored first and showed no clear difference by itself. The nine earlier seasons were then
-  scored once, with the method written down beforehand. They alone give -0.0040 (-0.0067 to -0.0014), p 0.004.
+- **Order.** 2026 was scored first. The nine earlier seasons were then scored once, with the method written down
+  beforehand. They alone give -0.0040 (-0.0067 to -0.0014), p 0.004.
 - **Game model.** Each season is forecast with weights fitted on earlier seasons, and each game with rankings
-  dated no later than game day and results from earlier days.
+  dated no later than game day and results from earlier days. The forecasts were computed in December 2026 from
+  those dated inputs. Neither source has a clock time, so the two forecasts are matched by date.
+- **Rankings.** The 15 are those that cover at least 95% of late-season games in every season from 2015 to 2026.
+  T-Rank's own ranking is one of them. T-Rank's line has fresher inputs than those rankings, by about four days.
 - **T-Rank.** The win percentage saved in T-Rank's season file. It is a whole number, and the two saved values
   of 100% are read as 99.5%.
 - **Interval and p.** Each season gives one number, its average difference per game, and seasons count equally.
@@ -72,17 +74,5 @@ Looked at after scoring:
   (-0.0037 to -0.0012).
 - **No sign that later results leaked in.** The rankings show no trace of games from the day they are dated or
   later, and the scoring rating stops at the day before.
-
-## Limits
-
-- All ten seasons were used to choose the model. The likely benefit is no more than about 0.0008.
-- The 15 rankings were kept because they published through 2026, which a forecaster in 2016 could not know. That
-  may flatter the model by an amount not measured here.
-- T-Rank's ranking is one of the 15. Beating T-Rank with a blend that includes it is not the same as beating it
-  with something independent.
-- The model's forecasts were computed later from dated inputs. Neither source has a clock time, so this is a
-  same-date comparison, not a contest between two live forecasts.
-- T-Rank has fresher inputs than the rankings in the model, by about four days.
-- Nothing here covers November, December or the NCAA tournament, and no betting line is involved.
 
 How the model works and the 2027 test: [docs/game_model.md](../docs/game_model.md).

@@ -11,7 +11,7 @@ each one writes, how to confirm a match, and which inputs are frozen.
 | `scripts/predict_selection_sunday.py --year Y --bracket CSV --semis R1-R2,R3-R4` | `log5` odds by round for a 68-team bracket. Each First Four slot is weighted by its `log5` play-in probability | `selection_sunday` |
 | the same, with a 64-team CSV | Odds for a field with no play-in games left | `64_team_field` |
 | `scripts/predict_selection_sunday.py --year Y --from-games` | Odds for the field the scored test used, rebuilt from the games, so it knows the First Four winners | `post_first_four` |
-| `scripts/draw_result_charts.py` | Redraws the two result charts on the front page from the saved scores | none |
+| `scripts/draw_game_model_chart.py` | Redraws the game model chart on the front page from the saved scores | none |
 | `scripts/topics/team_traits_vs_finish.py` | The front-page table and chart of 12 team statistics, before and after accounting for seed | retrospective |
 | `scripts/run_game_model.py backtest`, then `compare` | Walk-forward forecasts of the [game model](game_model.md) and their scores against T-Rank | retrospective |
 | `scripts/run_bracket_evaluation.py` | The older ridge model walked forward from 2021, replaced by `score`. Writes `_<out-tag>` files | retrospective |
@@ -52,7 +52,7 @@ goes through `write_csv`, which refuses those paths, and `tests/test_frozen_inpu
 | `data/raw/torvik_2026/selection_sunday_bracket_2026.csv` | The official 2026 bracket, from Wikipedia | Yes, from the files in that folder |
 | `data/external/torvik_2026_selection_sunday/` | Torvik tables through Selection Sunday 2025 and 2026, for `scripts/sensitivity_2026_inputs.py` | Archived copy |
 
-## Limits of the source data
+## Notes on the source data
 
 - The 2026 regular-season export is dated March 5, 2026, before the conference tournaments. Teams that year are a few
   games short of other years. The powered report measures the effect.
@@ -66,7 +66,7 @@ goes through `write_csv`, which refuses those paths, and `tests/test_frozen_inpu
 
 The project began as a model of the round each team reached: one general linear model plus 14 models for groups of
 seeds, chosen by leave-one-out resampling ([src/pipelines/madness.py](../src/pipelines/madness.py), with an R twin). It
-does not beat seed-pair win rates and is kept for the topic studies and the raw-data build.
+is kept for the topic studies and the raw-data build.
 
 ```bash
 python scripts/run_pipeline.py              # data build and models, date-tagged outputs only

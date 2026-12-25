@@ -9,7 +9,7 @@ Run everything from the project root, for example `python scripts/run_powered_co
 | `run_game_model.py` | Game model: walk-forward forecasts, comparison with T-Rank, and the 2027 weights |
 | `run_powered_comparison.py score` | Reproduces the bracket model's test against seed-pair win rates. Never run `select`: the model choice is frozen |
 | `predict_selection_sunday.py` | Bracket model's odds of reaching each round for a given bracket |
-| `draw_result_charts.py` | Redraws the two result charts on the front page from the saved scores |
+| `draw_game_model_chart.py` | Redraws the game model chart on the front page from the saved scores |
 | `sensitivity_2026_inputs.py` | Repeats the frozen test with 2026 ratings refreshed to Selection Sunday |
 | `run_bracket_evaluation.py` | Older ridge model walked forward from 2021, replaced by `score` |
 | `run_analysis.py` | Older single-season holdout analysis, also run by `run_pipeline.py --holdout YEAR` |

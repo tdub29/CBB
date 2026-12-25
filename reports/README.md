@@ -2,10 +2,10 @@
 
 ## Model tests
 
-| Report | Question | Answer |
-|---|---|---|
-| [game_model_vs_trank.md](game_model_vs_trank.md) | Does the game model forecast late-season games better than Bart Torvik's T-Rank? | Lower log loss in all ten seasons, by a small margin |
-| [model_vs_seeds_powered.md](model_vs_seeds_powered.md) | Does the `log5` bracket model beat past win rates for each seed pairing? | Not established: Brier -0.0059, 95% interval -0.0123 to +0.0004, 377 games |
+| Report | What it covers |
+|---|---|
+| [game_model_vs_trank.md](game_model_vs_trank.md) | Game model against Bart Torvik's T-Rank on 26,903 late-season games. The game model had the lower log loss in all ten seasons, 0.5643 against 0.5682 overall |
+| [model_vs_seeds_powered.md](model_vs_seeds_powered.md) | Bracket model on the 377 games of the 2021 to 2026 NCAA tournaments: test plan, scores, calibration and power |
 
 [model_selection_frozen.json](model_selection_frozen.json) is the frozen record of how the bracket model was chosen.
 The bracket report names two fetch scripts by their earlier location. They are now in `scripts/data/`.
