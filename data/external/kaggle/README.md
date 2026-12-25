@@ -17,4 +17,4 @@ Join the competition, accept its rules, and download the data from its Data tab.
 The published results use the March 2026 release of these files. A later release may hold corrected results and
 give slightly different numbers.
 
-Kaggle's rules decide who may use the data. The files may not be redistributed here, so git ignores them.
+Kaggle's rules decide who may use the data, so the files are not copied here and git ignores them.

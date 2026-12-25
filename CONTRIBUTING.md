@@ -1,6 +1,6 @@
 # Working in this repository
 
-These rules keep the published results trustworthy. They apply to every change, whoever or whatever makes it.
+These rules keep the published results trustworthy. They apply to every change.
 
 ## Rules that protect the results
 
@@ -25,13 +25,13 @@ These rules keep the published results trustworthy. They apply to every change, 
 
 - Leave out 2020. There was no NCAA tournament.
 - Respect Torvik's rate limits and use the documented bulk files ([docs/data_sources.md](docs/data_sources.md)).
-- Do not commit Kaggle's files, T-Rank's season files, or anything built from them game by game.
+- Do not commit Kaggle's files, more T-Rank season files, or anything new built from them game by game.
 - Missing optional columns, such as effective height and talent, are filled with 0.
 
 ## Code
 
 - Python 3.12. Install with `pip install -r requirements-dev.txt`, then run `pytest` and `ruff check .` from the root.
-  Both run on every push.
+  Both run on pull requests and on pushes to main.
 - Data frames, scripts and folders use `snake_case`. More in [docs/naming_conventions.md](docs/naming_conventions.md).
 - Settings live in [configs/default.yaml](configs/default.yaml).
 - In charts, a marker for a past champion uses that season's numbers, not the team's current ones.

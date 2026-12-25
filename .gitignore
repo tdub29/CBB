@@ -34,14 +34,14 @@ data/raw/_staging/
 *.err
 tmp_*
 
-# Local assistant files; the public rules are in CONTRIBUTING.md
+# Local tool settings; the working rules are in CONTRIBUTING.md
 /AGENTS.md
 /CLAUDE.md
 /CLAUDE.local.md
 /.agents/
 /skills-lock.json
 
-# Inputs that may not be redistributed
+# Downloaded inputs that are not copied here
 /data/external/kaggle/*
 !/data/external/kaggle/README.md
 /data/external/trank_pregame/*

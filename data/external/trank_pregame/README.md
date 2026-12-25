@@ -15,4 +15,5 @@ The files have no header. The script uses the last field, which holds the line a
 example `Iowa St. -9.7, 77-68 (79%)`. The similar line near the start of each row is recomputed later and is not
 used.
 
-The files belong to barttorvik.com and may not be redistributed here, so git ignores them.
+The files for the other seasons belong to barttorvik.com and are not copied here, so git ignores them. The 2026
+file was committed earlier as the source record of the 2026 data build.

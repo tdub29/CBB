@@ -12,8 +12,8 @@ exactly one minus the probability.
 | Scoring rating | Scoring margin per 100 possessions, adjusted for opponent and home court by ridge regression | Refitted for each game day from that season's earlier games |
 | Home court | +1 at home, 0 at a neutral site, -1 away | Known before the game |
 
-Each rank becomes a z-score: the best team lands far to the right of a bell curve and the median team at zero,
-so rankings of different lengths share one scale. The model uses the difference between the two teams.
+Each rank becomes a z-score: about +2.8 for the best team, 0 for the middle team and -2.8 for the worst. That puts
+rankings of different lengths on one scale. The model uses the difference between the two teams.
 
 In the scoring rating, older games count less. The half-life and the ridge penalty are picked from a small grid
 on earlier seasons. For 2027 they are 60 days and 5.
@@ -23,12 +23,14 @@ on earlier seasons. For 2027 they are 60 days and 5.
 - Training games are late-season games from 2015 on, without 2020, where all 15 rankings cover both teams.
 - To forecast a season, every setting and weight comes from earlier seasons only.
 - The penalty on the logistic regression (`C`) is chosen the same way from 0.01, 0.1 and 1.
+- The 15 rankings move together, so a single weight does not show how much a ranking matters. Some weights are
+  negative, KenPom's included, because the other rankings and the scoring rating carry the same information.
 
 ## Results
 
-Against T-Rank's pregame probabilities, the model had a lower log loss in all ten seasons from 2016 to 2026:
-[reports/game_model_vs_trank.md](../reports/game_model_vs_trank.md). Those seasons also helped choose the design,
-so the result is a look back.
+Against T-Rank's pregame probabilities, the model had a lower log loss in all ten seasons from 2016 to 2026
+(2020 is left out): [reports/game_model_vs_trank.md](../reports/game_model_vs_trank.md). Those seasons also helped
+choose the design, so the result is a look back.
 
 ## The 2027 test
 
@@ -50,10 +52,11 @@ only about a 48% chance of confirming it.
 
 ```bash
 python scripts/run_game_model.py backtest   # forecasts for every season, about 10 minutes
-python scripts/run_game_model.py compare    # scores against T-Rank, reports/game_model/ and the chart
+python scripts/run_game_model.py compare    # scores against T-Rank, written to reports/game_model/
 python scripts/run_game_model.py fit        # refit the 2027 weights and check them against the saved file
 ```
 
-The input files cannot be redistributed. [data/external/kaggle/README.md](../data/external/kaggle/README.md) and
+Kaggle's files and the T-Rank files before 2026 are not included.
+[data/external/kaggle/README.md](../data/external/kaggle/README.md) and
 [data/external/trank_pregame/README.md](../data/external/trank_pregame/README.md) list what to download and where
 to put it. The code is in `src/game_model/`.

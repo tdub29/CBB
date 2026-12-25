@@ -1,6 +1,6 @@
 # Project Color Palette
 
-Starting palette for CBB reports, charts, and any future app surfaces. The direction is blue-forward, dark, and atmospheric. Image-based reports should not default to white or off-white backgrounds; pale surfaces are reserved for print-style tables or utility docs.
+Colors used in this project's charts. Backgrounds are dark; pale backgrounds are for print tables only.
 
 ## Core colors
 
@@ -14,7 +14,7 @@ Starting palette for CBB reports, charts, and any future app surfaces. The direc
 | `slate` | `#5F6B78` | Secondary text, muted labels |
 | `steel` | `#8793A1` | Light annotations, secondary series |
 | `fog` | `#D6DEE6` | Grid lines, borders, subtle separators |
-| `paper` | `#F5F7FA` | Print/table background only, not picture-led reports |
+| `paper` | `#F5F7FA` | Print and table background only |
 | `navy` | `#173A5E` | Dark primary blue |
 | `signal_blue` | `#2A5B84` | Main project blue |
 | `lake_blue` | `#5F89B2` | Secondary blue, alternate series |
@@ -27,13 +27,7 @@ Starting palette for CBB reports, charts, and any future app surfaces. The direc
 - Use `signal_blue` as the default brand/data color.
 - Use `sage` sparingly for benchmarks, highlights, or one comparison series.
 - Use `fog` and `steel` for typography on dark surfaces.
-- Use `paper` only when the output is intentionally document-like rather than visual/story-led.
-
-## Report direction
-
-- Picture-based reports should feel like a broadcast graphic or scouting board, not a spreadsheet screenshot.
-- Default contrast should come from dark layered backgrounds, light typography, and restrained accent color.
-- Avoid large white fields unless a specific chart requires a print treatment.
+- Use `paper` only for print tables.
 
 ## Python usage
 
