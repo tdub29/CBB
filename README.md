@@ -97,4 +97,9 @@ tests/        pytest suite, run on pull requests and on main
   results, box scores and the Massey collection of published rankings. Not redistributed here.
 - **Sports Reference**: NCAA tournament games, 1985 to 2007.
 
-Team logos belong to their schools. More projects and contact details: [twhite.dev](https://twhite.dev).
+## License
+
+The [MIT License](LICENSE) covers the code and documentation. It does not cover the data, which comes from the
+sources above, or the team logos, which belong to their schools.
+
+More projects and contact details: [twhite.dev](https://twhite.dev).
