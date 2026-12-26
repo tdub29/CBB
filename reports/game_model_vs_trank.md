@@ -82,6 +82,6 @@ Looked at after scoring, on the same nine seasons:
   (-0.0037 to -0.0012).
 - **No sign that later results leaked in.** The rankings show no trace of games from the day they are dated or
   later, and the scoring rating stops at the day before. The gap is larger on days when a ranking is dated: -0.0069
-  on 3,471 games, against -0.0036 on the rest. With only rankings dated before game day it is -0.0039 overall.
+  on 3,471 games, against -0.0035 on the rest. With only rankings dated before game day it is -0.0039 overall.
 
 How the model works and the 2027 test: [docs/game_model.md](../docs/game_model.md).
